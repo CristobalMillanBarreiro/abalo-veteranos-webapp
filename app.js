@@ -267,6 +267,75 @@
         }));
   }
 
+
+  // Compartir WhatsApp + próximos 3 + comparador
+  var textoWA = "⚽ *" + p.local.toUpperCase() + " vs " + p.visitante.toUpperCase() + "*\n📅 " +
+    p.fechaTexto + "\n🕖 " + (p.hora || "Hora aún sin publicar") + "\n📍 " + p.campo +
+    "\n👕 Equipación: " + p.equipacion;
+  el("compartir").innerHTML = '<a class="whatsapp-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' +
+    encodeURIComponent(textoWA) + '">💬 Compartir por WhatsApp</a>';
+  var cal = (D.calendario || []).slice().sort(function(a,b){return a.jornada-b.jornada;});
+  function rivalDe(m){ return m.local === "Abalo Veteranos" ? m.visitante : m.local; }
+  function fechaCorta(m){ return m.fecha ? m.fecha : "Fecha por confirmar"; }
+  el("proximos3").innerHTML = cal.filter(function(m){return !m.jugado;}).slice(0,3).map(function(m){
+    return '<div class="mini-match"><strong>J'+m.jornada+'</strong><span>'+esc(m.local)+' vs '+esc(m.visitante)+
+      '</span><small>'+esc(fechaCorta(m))+(m.campo?' · '+esc(m.campo):'')+'</small></div>';
+  }).join("");
+  if (D.comparador) {
+    var c=D.comparador, A=c.abalo, V=c.vilanova;
+    function filaCmp(et,a,v){return '<tr><td>'+et+'</td><td class="num"><strong>'+a+'</strong></td><td class="num">'+v+'</td></tr>';}
+    el("comparador").innerHTML = table([{t:""},{t:"Abalo",num:1},{t:c.rival,num:1}],[
+      filaCmp("Posición",A.pos+"º",V.pos+"º"),filaCmp("Puntos",A.pts,V.pts),
+      filaCmp("% victorias",Math.round(A.g/A.pj*100)+" %",Math.round(V.g/V.pj*100)+" %"),
+      filaCmp("G-E-P",A.g+"-"+A.e+"-"+A.p,V.g+"-"+V.e+"-"+V.p),
+      filaCmp("Goles favor/contra",A.gf+"/"+A.gc,V.gf+"/"+V.gc),
+      filaCmp("Últimos 5",A.racha,V.racha)]);
+  }
+  // Calendario desplegable
+  el("lista-calendario").innerHTML = cal.map(function(m){
+    var jugado=m.jugado, marcador=jugado?m.golesLocal+"-"+m.golesVisitante:"vs";
+    var ida=cal.filter(function(x){return x.jornada!==m.jornada && rivalDe(x)===rivalDe(m);})[0];
+    var hist=ida?(ida.jugado?"Ida/vuelta J"+ida.jornada+": "+ida.local+" "+ida.golesLocal+"-"+ida.golesVisitante+" "+ida.visitante
+      :"El otro duelo contra "+rivalDe(m)+" es la J"+ida.jornada+(ida.fecha?" ("+ida.fecha+")":" (fecha por confirmar)")):"";
+    var detalle="";
+    if(jugado){
+      detalle="<p><strong>Marcador:</strong> "+esc(m.local)+" "+marcador+" "+esc(m.visitante)+"</p>"+
+        (m.goleadores?"<p>⚽ "+esc(m.goleadores)+"</p>":"")+
+        (m.tarjetas?"<p>🟨🟥 "+esc(m.tarjetas)+"</p>":"")+
+        (!m.goleadores&&!m.tarjetas?"<p class='note'>Detalle del acta pendiente de registrar.</p>":"");
+    } else {
+      var esLocal=m.local==="Abalo Veteranos";
+      detalle="<p>"+(m.fecha?"📅 "+esc(m.fecha):"📅 Fecha por confirmar")+" · 🕖 "+esc(m.hora||"Hora aún sin publicar")+"</p>"+
+        "<p>👕 Equipación: "+(esLocal?"Principal (roja/negra)":"Pendiente de confirmar según rival")+"</p>"+
+        (m.campo?'<p>📍 '+esc(m.campo)+' <a class="maps-chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+
+          encodeURIComponent(m.campo)+'">🗺️ Cómo llegar</a></p>':"<p>📍 Campo por confirmar</p>");
+    }
+    return '<div class="cal-item"><button type="button" class="cal-head" aria-expanded="false">'+
+      '<span class="cal-j">J'+m.jornada+'</span><span class="cal-teams">'+esc(m.local)+' <strong>'+marcador+'</strong> '+esc(m.visitante)+
+      '<small>'+esc(fechaCorta(m))+(m.campo?' · '+esc(m.campo):'')+'</small></span><span aria-hidden="true">▾</span></button>'+
+      '<div class="cal-detail" hidden>'+detalle+(hist?'<p class="note">🔁 '+esc(hist)+'</p>':'')+'</div></div>';
+  }).join("");
+  el("nota-calendario").textContent=D.notaCalendario||"";
+  // Plantilla desplegable
+  var plantilla=(D.plantilla||[]).slice().sort(function(a,b){return b.pj-a.pj||b.goles-a.goles;});
+  el("lista-plantilla").innerHTML=plantilla.map(function(j){
+    var estado=j.ciclo>=4?"Apercibido":(j.ciclo===3?"A 2 del ciclo":"Sin riesgo");
+    return '<div class="cal-item"><button type="button" class="cal-head" aria-expanded="false">'+
+      '<span class="cal-teams"><strong>'+esc(j.jugador)+'</strong><small>'+j.pj+' partidos · '+j.goles+' goles · '+j.amarillas+'🟨 '+j.rojas+'🟥</small></span><span aria-hidden="true">▾</span></button>'+
+      '<div class="cal-detail" hidden><div class="player-grid">'+
+      '<div><strong>'+j.pj+'</strong><span>Partidos</span></div><div><strong>'+(j.titular==null?"—":j.titular)+'</strong><span>Titular</span></div>'+
+      '<div><strong>'+j.goles+'</strong><span>Goles</span></div><div><strong>'+j.penaltis+'</strong><span>Penaltis</span></div>'+
+      '<div><strong>'+j.amarillas+'</strong><span>Amarillas</span></div><div><strong>'+j.rojas+'</strong><span>Rojas</span></div>'+
+      '<div><strong>'+j.ciclo+'/5</strong><span>Ciclo</span></div><div><strong>'+estado+'</strong><span>Estado</span></div></div>'+
+      (j.nota?'<p class="note">'+esc(j.nota)+'</p>':'')+'</div></div>';
+  }).join("");
+  document.querySelectorAll(".cal-head").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var det=btn.nextElementSibling, abierto=btn.getAttribute("aria-expanded")==="true";
+      det.hidden=abierto; btn.setAttribute("aria-expanded",String(!abierto));
+    });
+  });
+
   // Desplegables: clasificación completa y todos los goleadores
   function prepararToggle(idBtn, idContenedor, textoAbrir, textoCerrar) {
     var btn = el(idBtn);

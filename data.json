@@ -658,5 +658,635 @@
     }
   ],
   "fuente": "https://www.basegol.com/galicia/equipo/abalo-veteranos/veteranos-segunda-galicia",
-  "notaClasificacion": "Dorrón suma 2 victorias pero figura con 3 puntos en la clasificación oficial."
+  "notaClasificacion": "Dorrón suma 2 victorias pero figura con 3 puntos en la clasificación oficial.",
+  "calendario": [
+    {
+      "jornada": 1,
+      "fecha": "19-09-2026",
+      "local": "Chispa Segurpinche",
+      "visitante": "Abalo Veteranos",
+      "golesLocal": 2,
+      "golesVisitante": 0,
+      "campo": "Monte Da Lomba (San Miguel de Deiro)",
+      "jugado": true,
+      "goleadores": "Sin goles de Abalo",
+      "tarjetas": "Sin tarjetas de Abalo en el acta"
+    },
+    {
+      "jornada": 2,
+      "fecha": "26-09-2026",
+      "local": "Abalo Veteranos",
+      "visitante": "Meaño-Bar Lage",
+      "golesLocal": 3,
+      "golesVisitante": 1,
+      "campo": "As Lombas (Catoira)",
+      "jugado": true,
+      "goleadores": "Norberto Medina 58', Rubén Fernández 67', Carlos Loureiro 90' (pen.)",
+      "tarjetas": "🟨 Alfonso Orvich 32', Christian Rey 85'"
+    },
+    {
+      "jornada": 3,
+      "fecha": "03-10-2026",
+      "local": "S.D. Puentearnelas",
+      "visitante": "Abalo Veteranos",
+      "golesLocal": 4,
+      "golesVisitante": 5,
+      "campo": "As Chans",
+      "jugado": true,
+      "goleadores": "Carlos Loureiro 19' (pen.) y 77', Jesus Riveiro 21', Norberto Medina 29', Rubén Fernández 90+5'",
+      "tarjetas": "🟨 Alejandro Vázquez 43', Jesus Riveiro 63', Carlos Loureiro 72'"
+    },
+    {
+      "jornada": 4,
+      "fecha": "10-10-2026",
+      "local": "Abalo Veteranos",
+      "visitante": "C.D. Portas Vet.",
+      "golesLocal": 3,
+      "golesVisitante": 0,
+      "campo": "As Lombas (Catoira)",
+      "jugado": true,
+      "goleadores": "Rubén Fernández 5', Norberto Medina 6', Jesus Riveiro 76'",
+      "tarjetas": "🟨 Jesus Riveiro 54'"
+    },
+    {
+      "jornada": 5,
+      "fecha": "17-10-2026",
+      "local": "Newport Cats",
+      "visitante": "Abalo Veteranos",
+      "golesLocal": 6,
+      "golesVisitante": 4,
+      "campo": "Baltar de Arriba",
+      "jugado": true,
+      "goleadores": "Norberto Medina 19', Pablo Cudillero 46' y 62' (pen.), Álvaro Bouzas 70'",
+      "tarjetas": "🟨 6 amarillas según acumulado; detalle del acta pendiente de registrar"
+    },
+    {
+      "jornada": 6,
+      "fecha": "24-10-2026",
+      "local": "Abalo Veteranos",
+      "visitante": "Dorrón C.F. Veteranos",
+      "golesLocal": 3,
+      "golesVisitante": 1,
+      "campo": "As Lombas (Catoira)",
+      "jugado": true,
+      "goleadores": "Jesus Riveiro 51', Carlos Loureiro 82' y 87'",
+      "tarjetas": "🟨 Rubén Fernández 55', Jesus Riveiro 80'"
+    },
+    {
+      "jornada": 7,
+      "fecha": "31-10-2026",
+      "local": "San Antoniño",
+      "visitante": "Abalo Veteranos",
+      "golesLocal": 1,
+      "golesVisitante": 2,
+      "campo": null,
+      "jugado": true,
+      "goleadores": "Carlos Loureiro 30', Mario Pereira 43'",
+      "tarjetas": "🟨 Norberto Medina 72', Álvaro Bouzas 91', Javier César 91' · 🟥 Alejandro Vázquez 76'"
+    },
+    {
+      "jornada": 8,
+      "fecha": "07-11-2026",
+      "local": "Abalo Veteranos",
+      "visitante": "Mosteiro-Bar Maypa",
+      "golesLocal": 2,
+      "golesVisitante": 2,
+      "campo": "As Lombas (Catoira)",
+      "jugado": true,
+      "goleadores": "Carlos Loureiro 24' (pen.), Jesus Riveiro 88'",
+      "tarjetas": "🟨 Marcos Abalo 52'"
+    },
+    {
+      "jornada": 9,
+      "fecha": "14-11-2026",
+      "local": "Mar del Norte",
+      "visitante": "Abalo Veteranos",
+      "golesLocal": 1,
+      "golesVisitante": 7,
+      "campo": null,
+      "jugado": true,
+      "goleadores": "Cristóbal Millán 46', Brais Almestre 49' y 71', Álvaro Bouzas 59', propia puerta 64', Iván Loureiro 89' (pen.), Norberto Medina 90'",
+      "tarjetas": "🟥 Juan Manuel Abalo 88'"
+    },
+    {
+      "jornada": 10,
+      "fecha": "21-11-2026",
+      "local": "Abalo Veteranos",
+      "visitante": "Moraña C.F.",
+      "golesLocal": 3,
+      "golesVisitante": 1,
+      "campo": "As Lombas (Catoira)",
+      "jugado": true,
+      "goleadores": "Norberto Medina 65', Rubén Fernández 66', Marcos Abalo 90+7'",
+      "tarjetas": "🟨 Jesus Riveiro 26'"
+    },
+    {
+      "jornada": 11,
+      "fecha": "28-11-2026",
+      "local": "Unión Dena",
+      "visitante": "Abalo Veteranos",
+      "golesLocal": 1,
+      "golesVisitante": 2,
+      "campo": null,
+      "jugado": true,
+      "goleadores": "Norberto Medina 50', Carlos Loureiro 69' (pen.)",
+      "tarjetas": "🟨 Iván Loureiro 43', Rubén Fernández 71'"
+    },
+    {
+      "jornada": 12,
+      "fecha": "12-12-2026",
+      "local": "Abalo Veteranos",
+      "visitante": "Zacande-Terras de Curro",
+      "golesLocal": 2,
+      "golesVisitante": 0,
+      "campo": "As Lombas (Catoira)",
+      "jugado": true,
+      "goleadores": "Álvaro Bouzas 84', Vicente Lago 90'",
+      "tarjetas": "🟨 Norberto Medina 49', Brais Almestre 87', David Saavedra 89', Jesus Riveiro 90'"
+    },
+    {
+      "jornada": 13,
+      "fecha": "19-12-2026",
+      "local": "Abalo Veteranos",
+      "visitante": "Vilanova F.C.",
+      "campo": "As Lombas (Catoira)",
+      "jugado": false
+    },
+    {
+      "jornada": 14,
+      "fecha": "09-01-2027",
+      "local": "Armenteira Veteranos",
+      "visitante": "Abalo Veteranos",
+      "campo": "M. De Zacande (Meis)",
+      "jugado": false
+    },
+    {
+      "jornada": 15,
+      "fecha": "16-01-2027",
+      "local": "Abalo Veteranos",
+      "visitante": "O Revel",
+      "campo": "As Lombas (Catoira)",
+      "jugado": false
+    },
+    {
+      "jornada": 16,
+      "fecha": null,
+      "local": "Abalo Veteranos",
+      "visitante": "Chispa Segurpinche",
+      "campo": "As Lombas (Catoira)",
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 17,
+      "fecha": null,
+      "local": "Meaño-Bar Lage",
+      "visitante": "Abalo Veteranos",
+      "campo": null,
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 18,
+      "fecha": null,
+      "local": "Abalo Veteranos",
+      "visitante": "S.D. Puentearnelas",
+      "campo": "As Lombas (Catoira)",
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 19,
+      "fecha": null,
+      "local": "C.D. Portas Vet.",
+      "visitante": "Abalo Veteranos",
+      "campo": null,
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 20,
+      "fecha": null,
+      "local": "Abalo Veteranos",
+      "visitante": "Newport Cats",
+      "campo": "As Lombas (Catoira)",
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 21,
+      "fecha": null,
+      "local": "Dorrón C.F. Veteranos",
+      "visitante": "Abalo Veteranos",
+      "campo": null,
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 22,
+      "fecha": null,
+      "local": "Abalo Veteranos",
+      "visitante": "San Antoniño",
+      "campo": "As Lombas (Catoira)",
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 23,
+      "fecha": null,
+      "local": "Mosteiro-Bar Maypa",
+      "visitante": "Abalo Veteranos",
+      "campo": null,
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 24,
+      "fecha": null,
+      "local": "Abalo Veteranos",
+      "visitante": "Mar del Norte",
+      "campo": "As Lombas (Catoira)",
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 25,
+      "fecha": null,
+      "local": "Moraña C.F.",
+      "visitante": "Abalo Veteranos",
+      "campo": null,
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 26,
+      "fecha": null,
+      "local": "Abalo Veteranos",
+      "visitante": "Unión Dena",
+      "campo": "As Lombas (Catoira)",
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 27,
+      "fecha": null,
+      "local": "Zacande-Terras de Curro",
+      "visitante": "Abalo Veteranos",
+      "campo": null,
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 28,
+      "fecha": null,
+      "local": "Vilanova F.C.",
+      "visitante": "Abalo Veteranos",
+      "campo": null,
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 29,
+      "fecha": null,
+      "local": "Abalo Veteranos",
+      "visitante": "Armenteira Veteranos",
+      "campo": "As Lombas (Catoira)",
+      "jugado": false,
+      "pendienteConfirmar": true
+    },
+    {
+      "jornada": 30,
+      "fecha": null,
+      "local": "O Revel",
+      "visitante": "Abalo Veteranos",
+      "campo": null,
+      "jugado": false,
+      "pendienteConfirmar": true
+    }
+  ],
+  "notaCalendario": "J1-J15 según BaseGol. J16-J30: vuelta en orden inverso a la ida, con fecha, hora y campo pendientes de confirmación oficial.",
+  "plantilla": [
+    {
+      "jugador": "Vicente Lago Gey",
+      "pj": 12,
+      "titular": 12,
+      "goles": 1,
+      "penaltis": 0,
+      "amarillas": 1,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "12 titular"
+    },
+    {
+      "jugador": "Carlos Loureiro Lopez",
+      "pj": 11,
+      "titular": 11,
+      "goles": 8,
+      "penaltis": 4,
+      "amarillas": 2,
+      "rojas": 0,
+      "ciclo": 2,
+      "nota": "11 titular"
+    },
+    {
+      "jugador": "Marcos Abalo Garcia",
+      "pj": 11,
+      "titular": 11,
+      "goles": 1,
+      "penaltis": 0,
+      "amarillas": 2,
+      "rojas": 0,
+      "ciclo": 2,
+      "nota": "11 titular"
+    },
+    {
+      "jugador": "Gustavo Riveiro Hermo",
+      "pj": 11,
+      "titular": 11,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "Portero · 11 titular · 20 encajados · 1 portería a cero"
+    },
+    {
+      "jugador": "Norberto Fabian Gabriel Medina",
+      "pj": 11,
+      "titular": 8,
+      "goles": 7,
+      "penaltis": 0,
+      "amarillas": 3,
+      "rojas": 0,
+      "ciclo": 3,
+      "nota": "8 titular"
+    },
+    {
+      "jugador": "David Saavedra Conde",
+      "pj": 11,
+      "titular": 0,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 1,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "0 titular"
+    },
+    {
+      "jugador": "Alfonso Orvich Del Oro",
+      "pj": 10,
+      "titular": 8,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 1,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "8 titular"
+    },
+    {
+      "jugador": "Alvaro Bouzas Castaño",
+      "pj": 10,
+      "titular": 8,
+      "goles": 3,
+      "penaltis": 0,
+      "amarillas": 1,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "8 titular"
+    },
+    {
+      "jugador": "Mario Pereira Loureiro",
+      "pj": 10,
+      "titular": 6,
+      "goles": 1,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "6 titular"
+    },
+    {
+      "jugador": "Jesus Riveiro Castiñeiras",
+      "pj": 10,
+      "titular": 5,
+      "goles": 4,
+      "penaltis": 0,
+      "amarillas": 6,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "5 titular"
+    },
+    {
+      "jugador": "Brais Almestre Rey",
+      "pj": 10,
+      "titular": 4,
+      "goles": 2,
+      "penaltis": 0,
+      "amarillas": 1,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "4 titular"
+    },
+    {
+      "jugador": "Jose Manuel Torres Catoira",
+      "pj": 9,
+      "titular": 7,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "7 titular · 1 como portero (portería a cero) · resto de campo"
+    },
+    {
+      "jugador": "Ruben Fernandez Campaña",
+      "pj": 9,
+      "titular": 5,
+      "goles": 4,
+      "penaltis": 0,
+      "amarillas": 2,
+      "rojas": 0,
+      "ciclo": 2,
+      "nota": "5 titular"
+    },
+    {
+      "jugador": "Ivan Loureiro Conde",
+      "pj": 9,
+      "titular": 5,
+      "goles": 1,
+      "penaltis": 1,
+      "amarillas": 1,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "5 titular"
+    },
+    {
+      "jugador": "Agustin Pesado Gil",
+      "pj": 8,
+      "titular": 6,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "6 titular"
+    },
+    {
+      "jugador": "Pablo Cudillero Conde",
+      "pj": 8,
+      "titular": 6,
+      "goles": 2,
+      "penaltis": 1,
+      "amarillas": 1,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "6 titular · 2 suplente"
+    },
+    {
+      "jugador": "Jose Alberto Bouzas Rodriguez",
+      "pj": 8,
+      "titular": 4,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "4 titular"
+    },
+    {
+      "jugador": "Christian Villamarin Ferreiros",
+      "pj": 7,
+      "titular": 3,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "3 titular"
+    },
+    {
+      "jugador": "Juan Manuel Abalo Garcia",
+      "pj": 7,
+      "titular": 0,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 1,
+      "ciclo": 0,
+      "nota": "0 titular"
+    },
+    {
+      "jugador": "Cristobal Millan Barreiro",
+      "pj": 6,
+      "titular": 4,
+      "goles": 1,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "4 titular"
+    },
+    {
+      "jugador": "Alejandro Vazquez Lobato",
+      "pj": 6,
+      "titular": 3,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 1,
+      "rojas": 1,
+      "ciclo": 1,
+      "nota": "3 titular"
+    },
+    {
+      "jugador": "Ivan Carreira Gonzalez",
+      "pj": 6,
+      "titular": 0,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "0 titular"
+    },
+    {
+      "jugador": "Javier Cesar Casal",
+      "pj": 5,
+      "titular": 3,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 1,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "3 titular"
+    },
+    {
+      "jugador": "Pablo Ferreiros Loureiro",
+      "pj": 5,
+      "titular": 1,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "1 titular"
+    },
+    {
+      "jugador": "Raul Diz Noya",
+      "pj": 4,
+      "titular": 0,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "0 titular"
+    },
+    {
+      "jugador": "Eloy Figueira Romero",
+      "pj": 3,
+      "titular": 1,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 0,
+      "rojas": 0,
+      "ciclo": 0,
+      "nota": "1 titular"
+    },
+    {
+      "jugador": "Christian Rey Lorenzo",
+      "pj": 2,
+      "titular": 0,
+      "goles": 0,
+      "penaltis": 0,
+      "amarillas": 1,
+      "rojas": 0,
+      "ciclo": 1,
+      "nota": "0 titular"
+    }
+  ],
+  "comparador": {
+    "rival": "Vilanova F.C.",
+    "abalo": {
+      "pos": 3,
+      "pts": 28,
+      "pj": 12,
+      "g": 9,
+      "e": 1,
+      "p": 2,
+      "gf": 36,
+      "gc": 20,
+      "racha": "E G G G G"
+    },
+    "vilanova": {
+      "pos": 2,
+      "pts": 28,
+      "pj": 12,
+      "g": 9,
+      "e": 1,
+      "p": 2,
+      "gf": 57,
+      "gc": 19,
+      "racha": "G E G G G"
+    }
+  }
 }

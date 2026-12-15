@@ -25,13 +25,14 @@
     '<div class="match-meta">' +
     "<div><span>📅 Fecha</span>" + esc(p.fechaTexto) + "</div>" +
     "<div><span>🕖 Hora</span>" + esc(p.hora ? p.hora : p.horaTexto) + "</div>" +
-    '<div><span>📍 Campo</span><a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=' +
+    '<div><span>📍 Campo</span><span class="campo-nombre">' + esc(p.campo) + '</span>' +
+    '<a class="maps-chip" href="https://www.google.com/maps/search/?api=1&query=' +
     encodeURIComponent(p.campo + " " + (p.lat != null && p.lon != null ? p.lat + "," + p.lon : "")) +
     '" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a ' + esc(p.campo) +
-    ' en Google Maps">' + esc(p.campo) + " 🗺️ Cómo llegar</a></div>" +
+    ' en Google Maps">🗺️ Cómo llegar</a></div>' +
     "<div><span>👕 Equipación</span>" + esc(p.equipacion) + "</div>" +
     "<div><span>🏟️ Jornada</span>" + esc(p.jornada) + "</div>" +
-    '<div><span>🌦 Tiempo al partido</span><span class="tiempo-hora" id="tiempo-hora">Cargando…</span></div>' +
+    '<div class="tiempo-box" aria-label="Tiempo previsto a la hora del partido"><span class="tiempo-hora" id="tiempo-hora">…</span></div>' +
     "</div><p>" + esc(p.resumen) + "</p>";
 
   // Tiempo con Open-Meteo (sin clave). Si falla, queda el aviso.
@@ -61,17 +62,12 @@
     }
     if (idx.length) {
       var temps = idx.map(function (i) { return h.temperature_2m[i]; });
-      var probs = idx.map(function (i) { return h.precipitation_probability[i] || 0; });
       var cod = h.weather_code[idx[Math.floor(idx.length / 2)]];
-      var tempTxt = idx.length > 1
-        ? Math.round(Math.min.apply(null, temps)) + "–" + Math.round(Math.max.apply(null, temps)) + " °C"
-        : Math.round(temps[0]) + " °C";
-      el("tiempo-hora").innerHTML = (iconos[cod] || "🌦️") + " " + esc(tempTxt) +
-        " · lluvia " + Math.max.apply(null, probs) + " %" +
-        (p.hora ? "" : '<br><span class="note">tarde 17–20 h, hora sin publicar</span>');
-    } else { el("tiempo-hora").textContent = "Sin previsión"; }
+      var tempMedia = temps.reduce(function (a, b) { return a + b; }, 0) / temps.length;
+      el("tiempo-hora").textContent = (iconos[cod] || "🌦️") + " " + Math.round(tempMedia) + "°";
+    } else { el("tiempo-hora").textContent = "🌦️ —"; }
   }).catch(function () {
-    var th = el("tiempo-hora"); if (th) th.textContent = "Sin previsión";
+    var th = el("tiempo-hora"); if (th) th.textContent = "🌦️ —";
     el("tiempo").innerHTML = "<strong>🌦 Tiempo:</strong> predicción no disponible ahora mismo para el " +
       esc(p.fechaTexto) + " en Catoira. Vuelve a abrir la página más cerca del partido.";
   });

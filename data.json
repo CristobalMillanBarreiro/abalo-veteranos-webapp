@@ -24,7 +24,7 @@
     "visitante": "Vilanova F.C.",
     "campo": "As Lombas (Catoira)",
     "equipacion": "Principal (roja/negra)",
-    "resumen": "Duelo directo en la parte alta: Abalo y Vilanova llegan empatados a 28 puntos; Vilanova es 2º por diferencia de goles (+38 frente a +16) y O Revel lidera con 31. Ganando, Abalo se pone 2º.",
+    "resumen": "Duelo directo en la parte alta: Abalo y Vilanova llegan empatados a 28 puntos; Vilanova es 2º por diferencia de goles (+38 frente a +16) y O Revel lidera con 31. Ganando, Abalo suma 31 y supera a Vilanova; el puesto final dependerá del resultado de O Revel.",
     "lat": 42.6667,
     "lon": -8.7167
   },
@@ -107,9 +107,45 @@
       "goles": 2,
       "penaltis": 1,
       "pj": 8
+    },
+    {
+      "jugador": "Brais Almestre Rey",
+      "goles": 2,
+      "penaltis": 0,
+      "pj": 10
+    },
+    {
+      "jugador": "Vicente Lago Gey",
+      "goles": 1,
+      "penaltis": 0,
+      "pj": 12
+    },
+    {
+      "jugador": "Marcos Abalo Garcia",
+      "goles": 1,
+      "penaltis": 0,
+      "pj": 11
+    },
+    {
+      "jugador": "Mario Pereira Loureiro",
+      "goles": 1,
+      "penaltis": 0,
+      "pj": 10
+    },
+    {
+      "jugador": "Ivan Loureiro Conde",
+      "goles": 1,
+      "penaltis": 1,
+      "pj": 9
+    },
+    {
+      "jugador": "Cristobal Millan Barreiro",
+      "goles": 1,
+      "penaltis": 0,
+      "pj": 6
     }
   ],
-  "notaGoleadores": "Tras la J12 (top público de BaseGol + Pablo Cudillero con 2). Quedan 9 goles de jugadores fuera del top-5 sin desglose público y 1 gol sin goleador en el acta o en propia puerta; Vicente Lago marcó en la J12.",
+  "notaGoleadores": "Tras la J12: 35 goles de jugadores de Abalo + 1 en propia puerta (J9) = 36. PJ = convocatorias en acta.",
   "tarjetas": [
     {
       "jugador": "Jesus Riveiro Castiñeiras",
@@ -222,45 +258,75 @@
     },
     {
       "jugador": "Jesus Riveiro Castiñeiras",
-      "estado": "posible",
-      "descripcion": "Completó 5 amarillas en la J10 y no estuvo convocado en la J11; se interpreta que ya cumplió el ciclo. La sanción formal consta en la intranet futgal (acceso del club), no en fuente pública."
+      "estado": "confirmada",
+      "descripcion": "Suspensión de 1 partido por acumulación (art. 103), cumplida en la J11. Confirmada en intranet RFGF."
     },
     {
       "jugador": "Alejandro Vazquez Lobato",
-      "estado": "posible",
-      "descripcion": "Expulsado en la J7 (min. 76) según el acta. Partidos de sanción formal: pendientes de confirmar en la intranet futgal."
+      "estado": "confirmada",
+      "descripcion": "Expulsado en la J7; suspensión de 1 partido (art. 106.b), ya cumplida. Confirmada en intranet RFGF."
     },
     {
       "jugador": "Juan Manuel Abalo Garcia",
-      "estado": "posible",
-      "descripcion": "Expulsado en la J9 (min. 88) según el acta. Partidos de sanción formal: pendientes de confirmar en la intranet futgal."
+      "estado": "confirmada",
+      "descripcion": "Expulsado en la J9; suspensión de 1 partido (art. 106.f), ya cumplida. Confirmada en intranet RFGF."
     }
   ],
   "asistencia": [
     {
-      "jugador": "Carlos Loureiro Lopez",
-      "pj": 11
+      "jugador": "Vicente Lago Gey",
+      "pj": 12,
+      "nota": "12 titular"
     },
     {
-      "jugador": "Norberto Fabian Gabriel Medina",
-      "pj": 11
+      "jugador": "Carlos Loureiro Lopez",
+      "pj": 11,
+      "nota": "11 titular"
+    },
+    {
+      "jugador": "Marcos Abalo Garcia",
+      "pj": 11,
+      "nota": "11 titular"
     },
     {
       "jugador": "Gustavo Riveiro Hermo",
       "pj": 11,
-      "nota": "Portero · 20 goles encajados · 1 portería a cero"
+      "nota": "Portero · 11 titular · 20 encajados · 1 portería a cero"
     },
     {
-      "jugador": "Jesus Riveiro Castiñeiras",
-      "pj": 10
+      "jugador": "Norberto Fabian Gabriel Medina",
+      "pj": 11,
+      "nota": "8 titular"
+    },
+    {
+      "jugador": "David Saavedra Conde",
+      "pj": 11,
+      "nota": "0 titular"
+    },
+    {
+      "jugador": "Alfonso Orvich Del Oro",
+      "pj": 10,
+      "nota": "8 titular"
     },
     {
       "jugador": "Alvaro Bouzas Castaño",
-      "pj": 10
+      "pj": 10,
+      "nota": "8 titular"
     },
     {
-      "jugador": "Ruben Fernandez Campaña",
-      "pj": 9
+      "jugador": "Mario Pereira Loureiro",
+      "pj": 10,
+      "nota": "6 titular"
+    },
+    {
+      "jugador": "Jesus Riveiro Castiñeiras",
+      "pj": 10,
+      "nota": "5 titular"
+    },
+    {
+      "jugador": "Brais Almestre Rey",
+      "pj": 10,
+      "nota": "4 titular"
     },
     {
       "jugador": "Jose Manuel Torres Catoira",
@@ -268,13 +334,83 @@
       "nota": "7 titular · 1 como portero (portería a cero) · resto de campo"
     },
     {
+      "jugador": "Ruben Fernandez Campaña",
+      "pj": 9,
+      "nota": "5 titular"
+    },
+    {
+      "jugador": "Ivan Loureiro Conde",
+      "pj": 9,
+      "nota": "5 titular"
+    },
+    {
+      "jugador": "Agustin Pesado Gil",
+      "pj": 8,
+      "nota": "6 titular"
+    },
+    {
       "jugador": "Pablo Cudillero Conde",
       "pj": 8,
       "nota": "6 titular · 2 suplente"
+    },
+    {
+      "jugador": "Jose Alberto Bouzas Rodriguez",
+      "pj": 8,
+      "nota": "4 titular"
+    },
+    {
+      "jugador": "Christian Villamarin Ferreiros",
+      "pj": 7,
+      "nota": "3 titular"
+    },
+    {
+      "jugador": "Juan Manuel Abalo Garcia",
+      "pj": 7,
+      "nota": "0 titular"
+    },
+    {
+      "jugador": "Cristobal Millan Barreiro",
+      "pj": 6,
+      "nota": "4 titular"
+    },
+    {
+      "jugador": "Alejandro Vazquez Lobato",
+      "pj": 6,
+      "nota": "3 titular"
+    },
+    {
+      "jugador": "Ivan Carreira Gonzalez",
+      "pj": 6,
+      "nota": "0 titular"
+    },
+    {
+      "jugador": "Javier Cesar Casal",
+      "pj": 5,
+      "nota": "3 titular"
+    },
+    {
+      "jugador": "Pablo Ferreiros Loureiro",
+      "pj": 5,
+      "nota": "1 titular"
+    },
+    {
+      "jugador": "Raul Diz Noya",
+      "pj": 4,
+      "nota": "0 titular"
+    },
+    {
+      "jugador": "Eloy Figueira Romero",
+      "pj": 3,
+      "nota": "1 titular"
+    },
+    {
+      "jugador": "Christian Rey Lorenzo",
+      "pj": 2,
+      "nota": "0 titular"
     }
   ],
   "partidosEquipo": 12,
-  "notaAsistencia": "Asistencia parcial verificada en BaseGol: la página pública solo muestra el top-5 de goleadores y los porteros; la plantilla completa exige login en BaseGol o revisar acta a acta. % sobre 12 partidos del equipo.",
+  "notaAsistencia": "Convocatorias en acta J1-J12 (titular + suplente), % sobre 12 partidos. Las actas no registran sustituciones, así que no constan minutos reales.",
   "resultados": [
     {
       "jornada": 12,

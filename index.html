@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abalo Veteranos</title>
+<meta name="description" content="Próximo partido, clasificación, goleadores, tarjetas, sanciones y asistencia de Abalo Veteranos.">
+<meta name="theme-color" content="#1b3a58">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/escudo.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <img class="crest" src="icons/escudo.png" alt="Escudo de Veteranos Abalo">
+  <div>
+    <h1>Abalo Veteranos</h1>
+    <p id="competicion"></p>
+    <p class="updated" id="actualizado"></p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <a href="#partido">Partido</a>
+  <a href="#clasificacion">Clasificación</a>
+  <a href="#goleadores">Goleadores</a>
+  <a href="#tarjetas">Tarjetas</a>
+  <a href="#asistencia">Asistencia</a>
+  <a href="#resultados">Resultados</a>
+</nav>
+
+<main>
+  <section id="partido" class="card highlight">
+    <h2>⚽ Próximo partido</h2>
+    <div id="proximo"></div>
+    <div id="tiempo" class="weather">Cargando predicción del tiempo para Catoira…</div>
+  </section>
+
+  <section id="clasificacion" class="card">
+    <h2>Clasificación</h2>
+    <div id="tabla-clasificacion"></div>
+  </section>
+
+  <section id="goleadores" class="card">
+    <h2>⚽ Goleadores</h2>
+    <div id="tabla-goleadores"></div>
+    <p class="note" id="nota-goleadores"></p>
+  </section>
+
+  <section id="tarjetas" class="card">
+    <h2>🟨🟥 Tarjetas y ciclo de amarillas</h2>
+    <p class="note">Ciclo: 5 amarillas = partido de sanción. Con 4 en el ciclo vigente, el jugador está apercibido.</p>
+    <div id="avisos-ciclo"></div>
+    <div id="tabla-tarjetas"></div>
+    <h3>Sanciones</h3>
+    <div id="lista-sanciones"></div>
+  </section>
+
+  <section id="asistencia" class="card">
+    <h2>Asistencia a partidos</h2>
+    <div id="tabla-asistencia"></div>
+    <p class="note" id="nota-asistencia"></p>
+  </section>
+
+  <section id="resultados" class="card">
+    <h2>Resultados y actas</h2>
+    <div id="lista-resultados"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Datos de actas públicas de <a id="fuente" href="#" rel="noopener">BaseGol</a>. Las sanciones formales se confirman en la intranet de la federación (acceso del club) y se marcan como confirmadas solo entonces.</p>
+  <p>Guarda esta página en la pantalla de inicio del móvil para usarla como una app.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

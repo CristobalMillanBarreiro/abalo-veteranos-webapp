@@ -1,0 +1,36 @@
+name: Actualizar datos desde BaseGol
+
+# Gratis en GitHub Actions. Horas en UTC (Madrid = UTC+1 en invierno).
+# Lun-mié mañana: publicación de horarios. Sábado noche y domingo: acta.
+on:
+  schedule:
+    - cron: "5 8,10,12 * * 1,3"   # lun y mié ~09:05/11:05/13:05 Madrid
+    - cron: "5 8,9,10,11,12 * * 2" # martes cada hora ~09:05-13:05 Madrid
+    - cron: "35 20 * * 6"          # sábado ~21:35 Madrid
+    - cron: "5 9 * * 0"            # domingo ~10:05 Madrid
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Actualizar datos (sin credenciales; si BaseGol falla, no se toca nada)
+        run: python3 scripts/update_basegol.py || echo "BaseGol no disponible o formato cambiado; se conservan los datos anteriores"
+      - name: Publicar cambios si los hay
+        run: |
+          if git diff --quiet; then
+            echo "Sin cambios"
+          else
+            git config user.name "abalo-bot"
+            git config user.email "abalo-bot@users.noreply.github.com"
+            git add data.json data.js
+            git commit -m "Actualizar datos desde BaseGol"
+            git push
+          fi

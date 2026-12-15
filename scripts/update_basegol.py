@@ -94,7 +94,7 @@ def parse(html):
                                  "dg": ("+" if n[-2] > 0 else "") + str(n[-2]), "pts": n[-1],
                                  **({"propio": True} if "ABALO" in r[1].upper() else {})})
             if rows:
-                out["clasificacion"] = rows[:8]
+                out["clasificacion"] = rows[:5]
         # Goleadores: tabla con PJ, Pen, G
         if "Pen" in flat and "G/PJ" in flat and "goleadores" not in out:
             rows = []
@@ -125,6 +125,17 @@ def main():
 
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     data["equipo"].update(parsed["equipo"])
+    # Guardia anti-regresión: la clasificación oficial (intranet, J12) tiene
+    # 4º Villalonga (27) y 5º Celtiga (24). La página pública de BaseGol
+    # llegó a mostrar un top-5 erróneo con Chispa/Newport 4º/5º; si el
+    # parseo vuelve a traer eso sin Villalonga/Celtiga, no se sobrescribe
+    # la clasificación oficial guardada.
+    parsed_names = {r["equipo"].upper() for r in parsed.get("clasificacion", [])}
+    official_names = {r["equipo"].upper() for r in data.get("clasificacion", [])}
+    if parsed.get("clasificacion") and {"VILLALONGA", "CELTIGA"} <= official_names \
+            and not ({"VILLALONGA", "CELTIGA"} & parsed_names):
+        print("AVISO: clasificación BaseGol sin Villalonga/Celtiga; se conserva la oficial.")
+        parsed.pop("clasificacion", None)
     if parsed.get("clasificacion"):
         # Conserva los escudos locales (icons/equipos/) ya asignados por equipo;
         # BaseGol no expone escudos en su página pública. Los equipos nuevos
@@ -137,6 +148,11 @@ def main():
             "ABALO VETERANOS": "icons/equipos/abalo-veteranos.png",
             "CHISPA SEGURPINCHE": "icons/equipos/chispa-segurpinche.png",
             "NEWPORT CATS FC": "icons/equipos/newport-cats-fc.png",
+            "VILLALONGA": "icons/equipos/villalonga.png",
+            "VILLALONGA F.C.": "icons/equipos/villalonga.png",
+            "CELTIGA": "icons/equipos/celtiga.png",
+            "CELTIGA F.C.": "icons/equipos/celtiga.png",
+            "CÉLTIGA F.C.": "icons/equipos/celtiga.png",
         })
         for row in parsed["clasificacion"]:
             escudo = escudos.get(row["equipo"].upper())

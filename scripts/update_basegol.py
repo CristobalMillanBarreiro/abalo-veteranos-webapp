@@ -141,7 +141,10 @@ def main():
         # Conserva los escudos locales (icons/equipos/) ya asignados por equipo;
         # BaseGol no expone escudos en su página pública. Los equipos nuevos
         # sin escudo se renderizan con iniciales como fallback en app.js.
-        escudos = {r["equipo"].upper(): r["escudo"] for r in data.get("clasificacion", []) if r.get("escudo")}
+        escudos = {r["equipo"].upper(): r["escudo"]
+                   for r in data.get("clasificacion", []) + data.get("clasificacionCompleta", [])
+                   if r.get("escudo")}
+        gep = {r["equipo"].upper(): r for r in data.get("clasificacionCompleta", [])}
         escudos.update({
             "O REVEL": "icons/equipos/o-revel.png",
             "CULTURAL CLUB DE FÚTBOL VETERANOS O REVEL": "icons/equipos/o-revel.png",
@@ -149,14 +152,28 @@ def main():
             "ABALO VETERANOS": "icons/equipos/abalo-veteranos.png",
             "CHISPA SEGURPINCHE": "icons/equipos/chispa-segurpinche.png",
             "NEWPORT CATS FC": "icons/equipos/newport-cats-fc.png",
-            "VILLALONGA F.C.": "icons/equipos/villalonga.png",
-            "CELTIGA F.C.": "icons/equipos/celtiga.png",
-            "CÉLTIGA F.C.": "icons/equipos/celtiga.png",
+            "MEAÑO F.C.- BAR LAGE": "icons/equipos/meano-fc-bar-lage.png",
+            "UNIÓN DENA C.F. VETERANOS": "icons/equipos/union-dena.png",
+            "C.D. MOSTEIRO-BAR MAYPA": "icons/equipos/mosteiro.png",
+            "SAN ANTONIÑO C.F.V.": "icons/equipos/san-antonino.png",
+            "S.D. PUENTEARNELAS": "icons/equipos/puentearnelas.png",
+            "MAR DEL NORTE VETERANOS": "icons/equipos/mar-del-norte.png",
+            "ARMENTEIRA VETERANOS": "icons/equipos/armenteira.png",
+            "C.D. PORTAS VET.": "icons/equipos/portas.png",
+            "ZACANDE-TERRAS DE CURRO": "icons/equipos/zacande.png",
+            "MORAÑA C.F.": "icons/equipos/morana.png",
+            "DORRÓN C.F. VETERANOS": "icons/equipos/dorron.png",
         })
         for row in parsed["clasificacion"]:
             escudo = escudos.get(row["equipo"].upper())
             if escudo:
                 row["escudo"] = escudo
+            # G/E/P para el % de victorias: conserva los conocidos si el
+            # parseo público no los trae.
+            ref = gep.get(row["equipo"].upper())
+            if ref:
+                for k in ("g", "e", "p"):
+                    row.setdefault(k, ref.get(k))
         data["clasificacion"] = parsed["clasificacion"]
     if parsed.get("goleadores"):
         # Conserva goleadores conocidos fuera del top público (p. ej. con 2 goles)

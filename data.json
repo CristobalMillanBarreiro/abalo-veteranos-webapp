@@ -56,19 +56,19 @@
     },
     {
       "pos": 4,
-      "equipo": "Chispa Segurpinche",
-      "pj": 12,
-      "dg": "+8",
-      "pts": 22,
-      "escudo": "icons/equipos/chispa-segurpinche.png"
+      "equipo": "Villalonga",
+      "pj": null,
+      "dg": null,
+      "pts": 27,
+      "escudo": "icons/equipos/villalonga.png"
     },
     {
       "pos": 5,
-      "equipo": "Newport Cats FC",
-      "pj": 12,
-      "dg": "+12",
-      "pts": 20,
-      "escudo": "icons/equipos/newport-cats-fc.png"
+      "equipo": "Celtiga",
+      "pj": null,
+      "dg": null,
+      "pts": 24,
+      "escudo": "icons/equipos/celtiga.png"
     }
   ],
   "goleadores": [

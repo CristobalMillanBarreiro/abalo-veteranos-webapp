@@ -62,12 +62,18 @@
       : '<span class="team-crest team-crest-fallback" aria-hidden="true">' + esc(iniciales(r.equipo)) + "</span>";
     return '<span class="team-cell">' + img + "<span>" + esc(r.equipo) + "</span></span>";
   }
+  // PJ/DG solo si constan para todos; si la fuente oficial solo da puntos
+  // de algún equipo, no se inventan y se muestran solo posición/equipo/puntos.
+  var conDetalle = D.clasificacion.every(function (r) { return r.pj != null && r.dg != null; });
   el("tabla-clasificacion").innerHTML = table(
-    [{ t: "#" }, { t: "Equipo" }, { t: "PJ", num: 1 }, { t: "DG", num: 1 }, { t: "Pts", num: 1 }],
+    conDetalle
+      ? [{ t: "#" }, { t: "Equipo" }, { t: "PJ", num: 1 }, { t: "DG", num: 1 }, { t: "Pts", num: 1 }]
+      : [{ t: "#" }, { t: "Equipo" }, { t: "Pts", num: 1 }],
     D.clasificacion.map(function (r) {
       return '<tr class="' + (r.propio ? "propio" : "") + '"><td>' + r.pos + "</td><td>" +
-        equipoConEscudo(r) + '</td><td class="num">' + r.pj + '</td><td class="num">' + esc(r.dg) +
-        '</td><td class="num">' + r.pts + "</td></tr>";
+        equipoConEscudo(r) + "</td>" +
+        (conDetalle ? '<td class="num">' + r.pj + '</td><td class="num">' + esc(r.dg) + "</td>" : "") +
+        '<td class="num">' + r.pts + "</td></tr>";
     }));
 
   // Goleadores

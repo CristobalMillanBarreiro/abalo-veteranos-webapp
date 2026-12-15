@@ -60,3 +60,15 @@ a{color:var(--red)}
 .team-crest{width:26px;height:26px;flex:0 0 26px;object-fit:contain;border-radius:6px;background:#fff}
 .team-crest-fallback{display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid var(--line)}
 @media (prefers-color-scheme:dark){.close-help{background:#3a2f10;color:#ffe69c;border-color:#5c4a12}}
+
+.instagram-btn{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:7px 12px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.instagram-btn svg{width:18px;height:18px;flex:0 0 auto}
+.instagram-btn:active{transform:scale(.98)}
+.record-lead{margin:0 0 12px;line-height:1.45}
+.record-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-bottom:8px}
+.record-stat{background:var(--bg);border-radius:10px;padding:11px;text-align:center}
+.record-stat strong{display:block;font-size:1.55rem;line-height:1.1;color:var(--red)}
+.record-stat span{display:block;font-weight:650;font-size:.9rem;margin-top:2px}
+.record-stat small{display:block;color:var(--muted);margin-top:1px}
+.record-list p{margin:4px 0 0}
+@media (prefers-color-scheme:dark){.record-stat{background:#26262b}.record-stat strong{color:#9fc2e8}}

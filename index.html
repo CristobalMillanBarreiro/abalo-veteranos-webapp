@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abalo Veteranos</title>
-<meta name="description" content="Próximo partido, clasificación, goleadores, tarjetas, sanciones y asistencia de Abalo Veteranos.">
+<meta name="description" content="Próximo partido, clasificación, goleadores, tarjetas, sanciones, asistencia y récord de Abalo Veteranos.">
 <meta name="theme-color" content="#1b3a58">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/escudo.png" type="image/png">
@@ -18,6 +18,10 @@
     <h1>Abalo Veteranos</h1>
     <p id="competicion"></p>
     <p class="updated" id="actualizado"></p>
+    <a class="instagram-btn" href="https://www.instagram.com/veteranos_abalo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Abalo Veteranos">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg>
+      <span>@veteranos_abalo</span>
+    </a>
   </div>
   <button id="cerrar-app" class="close-app" type="button" aria-label="Cerrar la app" title="Cerrar">✕</button>
 </header>
@@ -32,7 +36,7 @@
   <a href="#goleadores">Goleadores</a>
   <a href="#tarjetas">Tarjetas</a>
   <a href="#asistencia">Asistencia</a>
-  <a href="#resultados">Resultados</a>
+  <a href="#record">Récord y rachas</a>
 </nav>
 
 <main>
@@ -68,14 +72,13 @@
     <p class="note" id="nota-asistencia"></p>
   </section>
 
-  <section id="resultados" class="card">
-    <h2>Resultados y actas</h2>
-    <div id="lista-resultados"></div>
+  <section id="record" class="card">
+    <h2>🏆 Récord y rachas</h2>
+    <div id="record-rachas"></div>
   </section>
 </main>
 
 <footer>
-  <p>Datos de actas públicas de <a id="fuente" href="#" rel="noopener">BaseGol</a>. Las sanciones formales se confirman en la intranet de la federación (acceso del club) y se marcan como confirmadas solo entonces.</p>
   <p>Guarda esta página en la pantalla de inicio del móvil para usarla como una app.</p>
 </footer>
 

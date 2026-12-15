@@ -17,7 +17,6 @@
   el("competicion").textContent = D.competicion + " · " + D.temporada;
   el("actualizado").textContent = "Datos actualizados: " + D.actualizado +
     " · " + D.equipo.posicion + "º con " + D.equipo.puntos + " puntos · " + D.equipo.racha;
-  el("fuente").href = D.fuente;
 
   // Próximo partido
   var p = D.proximoPartido;
@@ -134,12 +133,89 @@
     }));
   el("nota-asistencia").textContent = D.notaAsistencia || "";
 
-  // Resultados
-  el("lista-resultados").innerHTML = D.resultados.map(function (r) {
-    return '<div class="result"><div class="r-head"><strong>J' + r.jornada + " · " + esc(r.partido) +
-      '</strong><span class="r-date">' + esc(r.fecha) + "</span></div>" +
-      (r.detalle ? "<p>" + esc(r.detalle) + "</p>" : "") + "</div>";
-  }).join("");
+  // Récord y rachas: se calculan desde los resultados registrados en
+  // data.json (J1-J12), sin mostrar ya el listado de resultados.
+  function parseResultado(r) {
+    var m = String(r.partido || "").match(/(\d+)\s*-\s*(\d+)/);
+    if (!m) return null;
+    var local = /^Abalo Veteranos\b/.test(r.partido);
+    var gf = local ? +m[1] : +m[2];
+    var gc = local ? +m[2] : +m[1];
+    return { jornada: r.jornada, fecha: r.fecha, partido: r.partido, local: local,
+      gf: gf, gc: gc, res: gf > gc ? "G" : (gf < gc ? "P" : "E") };
+  }
+  var partidos = (D.resultados || []).map(parseResultado).filter(Boolean)
+    .sort(function (a, b) { return a.jornada - b.jornada; });
+  function rachaActual(pred) {
+    var n = 0;
+    for (var i = partidos.length - 1; i >= 0 && pred(partidos[i]); i--) n++;
+    return n;
+  }
+  function rachaMaxima(pred) {
+    var n = 0, max = 0;
+    partidos.forEach(function (x) { n = pred(x) ? n + 1 : 0; if (n > max) max = n; });
+    return max;
+  }
+  function resumen(lista) {
+    var r = { pj: lista.length, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 };
+    lista.forEach(function (x) {
+      r.gf += x.gf; r.gc += x.gc;
+      if (x.res === "G") { r.g++; r.pts += 3; }
+      else if (x.res === "E") { r.e++; r.pts += 1; }
+      else r.p++;
+    });
+    return r;
+  }
+  function fmtResumen(r) {
+    return r.g + "G · " + r.e + "E · " + r.p + "P";
+  }
+  if (partidos.length) {
+    var total = resumen(partidos);
+    var casa = resumen(partidos.filter(function (x) { return x.local; }));
+    var fuera = resumen(partidos.filter(function (x) { return !x.local; }));
+    var ultimos5 = resumen(partidos.slice(-5));
+    var mayorVictoria = partidos.filter(function (x) { return x.res === "G"; })
+      .sort(function (a, b) { return (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf; })[0];
+    var peorDerrota = partidos.filter(function (x) { return x.res === "P"; })
+      .sort(function (a, b) { return (b.gc - b.gf) - (a.gc - a.gf) || b.gc - a.gc; })[0];
+    var porteriasCero = partidos.filter(function (x) { return x.gc === 0; }).length;
+    var dg = total.gf - total.gc;
+    function stat(valor, etiqueta, detalle) {
+      return '<div class="record-stat"><strong>' + esc(valor) + "</strong><span>" +
+        esc(etiqueta) + "</span>" + (detalle ? "<small>" + esc(detalle) + "</small>" : "") + "</div>";
+    }
+    el("record-rachas").innerHTML =
+      '<p class="record-lead"><strong>' + total.pj + " partidos · " + fmtResumen(total) +
+      " · " + total.pts + " puntos</strong><br>" + total.gf + " goles a favor · " +
+      total.gc + " en contra · diferencia " + (dg > 0 ? "+" : "") + dg + "</p>" +
+      '<div class="record-grid">' +
+      stat(rachaActual(function (x) { return x.res === "G"; }), "victorias seguidas", "racha actual") +
+      stat(rachaActual(function (x) { return x.res !== "P"; }), "sin perder", "racha actual") +
+      stat(rachaActual(function (x) { return x.gf > 0; }), "marcando gol", "partidos seguidos") +
+      stat(ultimos5.pts + "/15", "últimos 5 partidos", fmtResumen(ultimos5)) +
+      stat(porteriasCero, "porterías a cero", "") +
+      stat((total.gf / total.pj).toFixed(1).replace(".", ","), "goles por partido", "") +
+      stat((total.gc / total.pj).toFixed(1).replace(".", ","), "encajados por partido", "") +
+      stat(rachaMaxima(function (x) { return x.res === "G"; }), "mejor racha de victorias", "esta temporada") +
+      "</div>" +
+      '<div class="record-list">' +
+      (mayorVictoria ? '<div class="result"><div class="r-head"><strong>Mayor victoria</strong><span class="r-date">J' +
+        mayorVictoria.jornada + " · " + esc(mayorVictoria.fecha) + "</span></div><p>" +
+        esc(mayorVictoria.partido) + "</p></div>" : "") +
+      (peorDerrota ? '<div class="result"><div class="r-head"><strong>Peor derrota</strong><span class="r-date">J' +
+        peorDerrota.jornada + " · " + esc(peorDerrota.fecha) + "</span></div><p>" +
+        esc(peorDerrota.partido) + "</p></div>" : "") +
+      "</div>" +
+      table(
+        [{ t: "" }, { t: "PJ", num: 1 }, { t: "G-E-P", num: 1 }, { t: "GF", num: 1 },
+         { t: "GC", num: 1 }, { t: "Pts", num: 1 }],
+        [["En casa", casa], ["Fuera", fuera]].map(function (fila) {
+          var r = fila[1];
+          return "<tr><td><strong>" + fila[0] + '</strong></td><td class="num">' + r.pj +
+            '</td><td class="num">' + r.g + "-" + r.e + "-" + r.p + '</td><td class="num">' +
+            r.gf + '</td><td class="num">' + r.gc + '</td><td class="num">' + r.pts + "</td></tr>";
+        }));
+  }
 
   // Botón de cierre: en iOS una PWA instalada no siempre se puede cerrar
   // con window.close(); si sigue abierta, se muestra la ayuda para salir.

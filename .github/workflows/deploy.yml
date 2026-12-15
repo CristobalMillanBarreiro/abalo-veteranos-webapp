@@ -1,0 +1,30 @@
+name: Desplegar en Cloudflare Pages
+
+on:
+  workflow_run:
+    workflows: ["Actualizar datos desde BaseGol"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Preparar carpeta de despliegue
+        run: |
+          mkdir -p dist
+          cp index.html styles.css app.js data.js data.json manifest.webmanifest sw.js _headers dist/
+          cp -r icons dist/
+      - name: Desplegar en Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=abaloveteranos --branch=main

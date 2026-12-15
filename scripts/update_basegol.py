@@ -126,6 +126,22 @@ def main():
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     data["equipo"].update(parsed["equipo"])
     if parsed.get("clasificacion"):
+        # Conserva los escudos locales (icons/equipos/) ya asignados por equipo;
+        # BaseGol no expone escudos en su página pública. Los equipos nuevos
+        # sin escudo se renderizan con iniciales como fallback en app.js.
+        escudos = {r["equipo"].upper(): r["escudo"] for r in data.get("clasificacion", []) if r.get("escudo")}
+        escudos.update({
+            "O REVEL": "icons/equipos/o-revel.png",
+            "CULTURAL CLUB DE FÚTBOL VETERANOS O REVEL": "icons/equipos/o-revel.png",
+            "VILANOVA F.C.": "icons/equipos/vilanova-fc.png",
+            "ABALO VETERANOS": "icons/equipos/abalo-veteranos.png",
+            "CHISPA SEGURPINCHE": "icons/equipos/chispa-segurpinche.png",
+            "NEWPORT CATS FC": "icons/equipos/newport-cats-fc.png",
+        })
+        for row in parsed["clasificacion"]:
+            escudo = escudos.get(row["equipo"].upper())
+            if escudo:
+                row["escudo"] = escudo
         data["clasificacion"] = parsed["clasificacion"]
     if parsed.get("goleadores"):
         # Conserva goleadores conocidos fuera del top público (p. ej. con 2 goles)

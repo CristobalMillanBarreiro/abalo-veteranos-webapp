@@ -50,3 +50,13 @@ a{color:var(--red)}
   .weather{background:#1b2740}.match-meta div{background:#26262b}
   tr.propio{background:#1d2f45}.cycle i,.bar{background:#3a3a40}
 }
+.hero-text{flex:1;min-width:0}
+.close-app{flex:0 0 auto;align-self:flex-start;width:32px;height:32px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.close-app:active{background:rgba(255,255,255,.3)}
+.close-help{margin:10px 14px 0;padding:12px 14px;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:12px;font-size:.95rem}
+.close-help p{margin:0 0 8px}
+.close-help button{border:0;border-radius:999px;padding:7px 14px;background:#1b3a58;color:#fff;font-weight:600;cursor:pointer}
+.team-cell{display:flex;align-items:center;gap:8px;min-width:0}
+.team-crest{width:26px;height:26px;flex:0 0 26px;object-fit:contain;border-radius:6px;background:#fff}
+.team-crest-fallback{display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){.close-help{background:#3a2f10;color:#ffe69c;border-color:#5c4a12}}

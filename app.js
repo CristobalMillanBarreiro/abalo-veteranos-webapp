@@ -51,11 +51,23 @@
   });
 
   // Clasificación
+  function iniciales(nombre) {
+    return String(nombre || "?").split(/\s+/).filter(Boolean).slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
+  }
+  function equipoConEscudo(r) {
+    var img = r.escudo
+      ? '<img class="team-crest" src="' + esc(r.escudo) + '" alt="Escudo de ' + esc(r.equipo) +
+        '" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;team-crest team-crest-fallback&quot; aria-hidden=&quot;true&quot;>' +
+        esc(iniciales(r.equipo)) + '</span>\'">'
+      : '<span class="team-crest team-crest-fallback" aria-hidden="true">' + esc(iniciales(r.equipo)) + "</span>";
+    return '<span class="team-cell">' + img + "<span>" + esc(r.equipo) + "</span></span>";
+  }
   el("tabla-clasificacion").innerHTML = table(
     [{ t: "#" }, { t: "Equipo" }, { t: "PJ", num: 1 }, { t: "DG", num: 1 }, { t: "Pts", num: 1 }],
     D.clasificacion.map(function (r) {
       return '<tr class="' + (r.propio ? "propio" : "") + '"><td>' + r.pos + "</td><td>" +
-        esc(r.equipo) + '</td><td class="num">' + r.pj + '</td><td class="num">' + esc(r.dg) +
+        equipoConEscudo(r) + '</td><td class="num">' + r.pj + '</td><td class="num">' + esc(r.dg) +
         '</td><td class="num">' + r.pts + "</td></tr>";
     }));
 
@@ -128,6 +140,20 @@
       '</strong><span class="r-date">' + esc(r.fecha) + "</span></div>" +
       (r.detalle ? "<p>" + esc(r.detalle) + "</p>" : "") + "</div>";
   }).join("");
+
+  // Botón de cierre: en iOS una PWA instalada no siempre se puede cerrar
+  // con window.close(); si sigue abierta, se muestra la ayuda para salir.
+  var btnCerrar = el("cerrar-app"), ayudaCerrar = el("ayuda-cerrar");
+  if (btnCerrar && ayudaCerrar) {
+    btnCerrar.addEventListener("click", function () {
+      try { window.close(); } catch (e) {}
+      setTimeout(function () {
+        ayudaCerrar.hidden = false;
+        ayudaCerrar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 350);
+    });
+    el("cerrar-ayuda").addEventListener("click", function () { ayudaCerrar.hidden = true; });
+  }
 
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
     navigator.serviceWorker.register("sw.js").catch(function () {});

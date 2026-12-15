@@ -14,12 +14,17 @@
 <body>
 <header class="hero">
   <img class="crest" src="icons/escudo.png" alt="Escudo de Veteranos Abalo">
-  <div>
+  <div class="hero-text">
     <h1>Abalo Veteranos</h1>
     <p id="competicion"></p>
     <p class="updated" id="actualizado"></p>
   </div>
+  <button id="cerrar-app" class="close-app" type="button" aria-label="Cerrar la app" title="Cerrar">✕</button>
 </header>
+<div id="ayuda-cerrar" class="close-help" hidden>
+  <p><strong>Para salir:</strong> desliza desde abajo hacia arriba (o pulsa el botón de inicio) y, si quieres cerrarla del todo, desliza la tarjeta de la app hacia arriba.</p>
+  <button id="cerrar-ayuda" type="button">Entendido</button>
+</div>
 
 <nav class="tabs" aria-label="Secciones">
   <a href="#partido">Partido</a>

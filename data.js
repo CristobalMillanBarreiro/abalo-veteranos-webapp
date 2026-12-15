@@ -35,14 +35,16 @@ window.ABALO_DATA = {
       "equipo": "O Revel",
       "pj": 12,
       "dg": "+28",
-      "pts": 31
+      "pts": 31,
+      "escudo": "icons/equipos/o-revel.png"
     },
     {
       "pos": 2,
       "equipo": "Vilanova F.C.",
       "pj": 12,
       "dg": "+38",
-      "pts": 28
+      "pts": 28,
+      "escudo": "icons/equipos/vilanova-fc.png"
     },
     {
       "pos": 3,
@@ -50,21 +52,24 @@ window.ABALO_DATA = {
       "pj": 12,
       "dg": "+16",
       "pts": 28,
-      "propio": true
+      "propio": true,
+      "escudo": "icons/equipos/abalo-veteranos.png"
     },
     {
       "pos": 4,
       "equipo": "Chispa Segurpinche",
       "pj": 12,
       "dg": "+8",
-      "pts": 22
+      "pts": 22,
+      "escudo": "icons/equipos/chispa-segurpinche.png"
     },
     {
       "pos": 5,
       "equipo": "Newport Cats FC",
       "pj": 12,
       "dg": "+12",
-      "pts": 20
+      "pts": 20,
+      "escudo": "icons/equipos/newport-cats-fc.png"
     }
   ],
   "goleadores": [

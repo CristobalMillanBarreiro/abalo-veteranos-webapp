@@ -5,8 +5,10 @@ Sin credenciales y sin intranet futgal. Es conservador: si BaseGol cambia el
 HTML o responde mal, no sobrescribe nada y sale con error. Conserva tarjetas,
 sanciones y asistencia ya registrados (las sanciones formales se confirman a
 mano desde la intranet del club) y actualiza lo que la página pública del
-equipo sí muestra: resumen, clasificación (top), goleadores (top público),
-resultados recientes y próximo partido si consta hora.
+equipo sí muestra: resumen, clasificación (top), goleadores (top público)
+y la hora del próximo partido si ya consta. Si se jugó una jornada nueva,
+marca como pendientes de revisar las notas de las secciones acta a acta
+para no presentar datos anteriores como actuales.
 
 Uso:
   python3 scripts/update_basegol.py            # descarga y actualiza
@@ -105,6 +107,14 @@ def parse(html):
                                  "goles": n[-1]})
             if rows:
                 out["goleadores"] = rows
+
+    # Próximo partido: primer encabezado "· J13" seguido de hora o de "—"
+    # (sin hora publicada). Los partidos ya jugados llevan "Casa/Fuera"
+    # tras la jornada, así que no coinciden con este patrón.
+    m = re.search(r"·\s*J(\d+)\s+(\d{1,2}:\d{2}|—|–|-)\s+", text)
+    if m:
+        out["proximo"] = {"jornada": int(m.group(1)),
+                          "hora": m.group(2) if ":" in m.group(2) else None}
     return out
 
 
@@ -153,6 +163,41 @@ def main():
         for name, g in known.items():
             merged.setdefault(name, g)
         data["goleadores"] = sorted(merged.values(), key=lambda g: -g["goles"])
+
+    # Hora del próximo partido: solo si BaseGol ya la publicó para la
+    # misma jornada que consta en la app. Sin hora, no se toca nada.
+    proximo = parsed.get("proximo") or {}
+    if (proximo.get("hora")
+            and data.get("proximoPartido", {}).get("jornada") == proximo.get("jornada")):
+        data["proximoPartido"]["hora"] = proximo["hora"]
+        data["proximoPartido"]["horaTexto"] = proximo["hora"]
+
+    # Si ya se jugó una jornada nueva, las secciones revisadas acta a acta
+    # (asistencia, tarjetas, sanciones, récord) quedan hasta la jornada
+    # registrada. Marcarlo en las notas para no presentar datos de la
+    # jornada anterior como si fueran actuales.
+    jugados = parsed["equipo"]["jugados"]
+    registrados = data.get("partidosEquipo") or 0
+    if jugados > registrados:
+        data["notaGoleadores"] = (
+            f"Top público actualizado tras la J{jugados}; el desglose completo "
+            f"consta hasta la J{registrados}, pendiente de revisar el acta. "
+            "PJ = convocatorias en acta.")
+        data["notaAsistencia"] = (
+            f"Convocatorias en acta hasta la J{registrados}, pendientes de "
+            f"actualizar con la J{jugados}. Las actas no registran "
+            "sustituciones, así que no constan minutos reales.")
+        sanciones = data.get("sanciones") or []
+        if sanciones and sanciones[0].get("jugador") == "—":
+            sanciones[0]["estado"] = "pendiente"
+            sanciones[0]["descripcion"] = (
+                f"Pendiente de revisar tras la J{jugados}: aún no consta "
+                "qué jugadores están sancionados o apercibidos para el "
+                "siguiente partido.")
+        if data.get("proximoPartido", {}).get("jornada", 0) <= jugados:
+            data["proximoPartido"]["resumen"] = (
+                f"La J{data['proximoPartido']['jornada']} ya se jugó; el "
+                "próximo partido está pendiente de actualizar.")
     data["actualizado"] = date.today().isoformat()
 
     (ROOT / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

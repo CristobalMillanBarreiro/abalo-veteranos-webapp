@@ -9,7 +9,7 @@
   }
   function table(headers, rows) {
     var h = "<table><thead><tr>" + headers.map(function (x) {
-      return '<th class="' + (x.num ? "num" : "") + '">' + esc(x.t) + "</th>";
+      return '<th class="' + (x.num ? "num" : x.center ? "center" : "") + '">' + esc(x.t) + "</th>";
     }).join("") + "</tr></thead><tbody>" + rows.join("") + "</tbody></table>";
     return h;
   }
@@ -23,11 +23,11 @@
   el("proximo").innerHTML =
     '<p class="match-teams">' + esc(p.local) + " vs " + esc(p.visitante) + "</p>" +
     '<div class="match-meta">' +
-    "<div><span>Fecha</span>" + esc(p.fechaTexto) + "</div>" +
-    "<div><span>Hora</span>" + esc(p.hora ? p.hora : p.horaTexto) + "</div>" +
-    "<div><span>Campo</span>" + esc(p.campo) + "</div>" +
-    "<div><span>Equipación</span>" + esc(p.equipacion) + "</div>" +
-    "<div><span>Jornada</span>" + esc(p.jornada) + "</div>" +
+    "<div><span>📅 Fecha</span>" + esc(p.fechaTexto) + "</div>" +
+    "<div><span>🕖 Hora</span>" + esc(p.hora ? p.hora : p.horaTexto) + "</div>" +
+    "<div><span>📍 Campo</span>" + esc(p.campo) + "</div>" +
+    "<div><span>👕 Equipación</span>" + esc(p.equipacion) + "</div>" +
+    "<div><span>🏟️ Jornada</span>" + esc(p.jornada) + "</div>" +
     "</div><p>" + esc(p.resumen) + "</p>";
 
   // Tiempo con Open-Meteo (sin clave). Si falla, queda el aviso.
@@ -67,20 +67,20 @@
   var conDetalle = D.clasificacion.every(function (r) { return r.pj != null && r.dg != null; });
   el("tabla-clasificacion").innerHTML = table(
     conDetalle
-      ? [{ t: "#" }, { t: "Equipo" }, { t: "PJ", num: 1 }, { t: "DG", num: 1 }, { t: "Pts", num: 1 }]
+      ? [{ t: "#" }, { t: "Equipo" }, { t: "Pts", num: 1 }, { t: "PJ", num: 1 }, { t: "DG", num: 1 }]
       : [{ t: "#" }, { t: "Equipo" }, { t: "Pts", num: 1 }],
     D.clasificacion.map(function (r) {
       return '<tr class="' + (r.propio ? "propio" : "") + '"><td>' + r.pos + "</td><td>" +
-        equipoConEscudo(r) + "</td>" +
+        equipoConEscudo(r) + '</td><td class="num"><strong>' + r.pts + "</strong></td>" +
         (conDetalle ? '<td class="num">' + r.pj + '</td><td class="num">' + esc(r.dg) + "</td>" : "") +
-        '<td class="num">' + r.pts + "</td></tr>";
+        "</tr>";
     }));
 
   // Goleadores
   el("tabla-goleadores").innerHTML = table(
     [{ t: "#" }, { t: "Jugador" }, { t: "PJ", num: 1 }, { t: "Pen.", num: 1 }, { t: "Goles", num: 1 }],
     D.goleadores.map(function (g, i) {
-      return "<tr><td>" + (i + 1) + "</td><td>" + esc(g.jugador) + '</td><td class="num">' +
+      return '<tr class="' + (i === 0 ? "lider-goleador" : "") + '"><td>' + (i + 1) + "</td><td>" + (i === 0 ? '<span class="icono" title="Máximo goleador" aria-label="Máximo goleador">🏆</span> ' : "") + esc(g.jugador) + '</td><td class="num">' +
         (g.pj == null ? "—" : g.pj) + '</td><td class="num">' + (g.penaltis || 0) +
         '</td><td class="num"><strong>' + g.goles + "</strong></td></tr>";
     }));
@@ -106,12 +106,12 @@
     : '<p><span class="badge ok">Sin apercibidos</span> Nadie está a una amarilla de cumplir ciclo para el próximo partido.</p>';
 
   el("tabla-tarjetas").innerHTML = table(
-    [{ t: "Jugador" }, { t: "🟨", num: 1 }, { t: "🟥", num: 1 }, { t: "Ciclo" }, { t: "Estado" }],
+    [{ t: "Jugador" }, { t: "🟨", num: 1 }, { t: "🟥", num: 1 }, { t: "Ciclo" }, { t: "Estado", center: 1 }],
     D.tarjetas.map(function (t) {
       return "<tr><td>" + esc(t.jugador) +
         (t.nota ? '<br><span class="note">' + esc(t.nota) + "</span>" : "") +
         '</td><td class="num">' + t.amarillas + '</td><td class="num">' + t.rojas +
-        "</td><td>" + cycleDots(t.ciclo) + " " + t.ciclo + "/5</td><td>" + estadoCiclo(t) + "</td></tr>";
+        "</td><td>" + cycleDots(t.ciclo) + " " + t.ciclo + '/5</td><td class="estado-cell">' + estadoCiclo(t) + "</td></tr>";
     })) +
     '<p class="note">Total equipo hasta la J' + D.tarjetasTotal.hastaJornada + ": " +
     D.tarjetasTotal.amarillas + " amarillas y " + D.tarjetasTotal.rojas + " rojas.</p>";
@@ -186,8 +186,9 @@
       .sort(function (a, b) { return (b.gc - b.gf) - (a.gc - a.gf) || b.gc - a.gc; })[0];
     var porteriasCero = partidos.filter(function (x) { return x.gc === 0; }).length;
     var dg = total.gf - total.gc;
-    function stat(valor, etiqueta, detalle) {
-      return '<div class="record-stat"><strong>' + esc(valor) + "</strong><span>" +
+    function stat(icono, valor, etiqueta, detalle) {
+      return '<div class="record-stat"><span class="record-icon" aria-hidden="true">' + icono +
+        "</span><strong>" + esc(valor) + "</strong><span>" +
         esc(etiqueta) + "</span>" + (detalle ? "<small>" + esc(detalle) + "</small>" : "") + "</div>";
     }
     el("record-rachas").innerHTML =
@@ -195,27 +196,27 @@
       " · " + total.pts + " puntos</strong><br>" + total.gf + " goles a favor · " +
       total.gc + " en contra · diferencia " + (dg > 0 ? "+" : "") + dg + "</p>" +
       '<div class="record-grid">' +
-      stat(rachaActual(function (x) { return x.res === "G"; }), "victorias seguidas", "racha actual") +
-      stat(rachaActual(function (x) { return x.res !== "P"; }), "sin perder", "racha actual") +
-      stat(rachaActual(function (x) { return x.gf > 0; }), "marcando gol", "partidos seguidos") +
-      stat(ultimos5.pts + "/15", "últimos 5 partidos", fmtResumen(ultimos5)) +
-      stat(porteriasCero, "porterías a cero", "") +
-      stat((total.gf / total.pj).toFixed(1).replace(".", ","), "goles por partido", "") +
-      stat((total.gc / total.pj).toFixed(1).replace(".", ","), "encajados por partido", "") +
-      stat(rachaMaxima(function (x) { return x.res === "G"; }), "mejor racha de victorias", "esta temporada") +
+      stat("🔥", rachaActual(function (x) { return x.res === "G"; }), "victorias seguidas", "racha actual") +
+      stat("🛡️", rachaActual(function (x) { return x.res !== "P"; }), "sin perder", "racha actual") +
+      stat("⚽", rachaActual(function (x) { return x.gf > 0; }), "marcando gol", "partidos seguidos") +
+      stat("📈", ultimos5.pts + "/15", "últimos 5 partidos", fmtResumen(ultimos5)) +
+      stat("🧤", porteriasCero, "porterías a cero", "") +
+      stat("🎯", (total.gf / total.pj).toFixed(1).replace(".", ","), "goles por partido", "") +
+      stat("🥅", (total.gc / total.pj).toFixed(1).replace(".", ","), "encajados por partido", "") +
+      stat("🏅", rachaMaxima(function (x) { return x.res === "G"; }), "mejor racha de victorias", "esta temporada") +
       "</div>" +
       '<div class="record-list">' +
-      (mayorVictoria ? '<div class="result"><div class="r-head"><strong>Mayor victoria</strong><span class="r-date">J' +
+      (mayorVictoria ? '<div class="result"><div class="r-head"><strong>🔥 Mayor victoria</strong><span class="r-date">J' +
         mayorVictoria.jornada + " · " + esc(mayorVictoria.fecha) + "</span></div><p>" +
         esc(mayorVictoria.partido) + "</p></div>" : "") +
-      (peorDerrota ? '<div class="result"><div class="r-head"><strong>Peor derrota</strong><span class="r-date">J' +
+      (peorDerrota ? '<div class="result"><div class="r-head"><strong>📉 Peor derrota</strong><span class="r-date">J' +
         peorDerrota.jornada + " · " + esc(peorDerrota.fecha) + "</span></div><p>" +
         esc(peorDerrota.partido) + "</p></div>" : "") +
       "</div>" +
       table(
         [{ t: "" }, { t: "PJ", num: 1 }, { t: "G-E-P", num: 1 }, { t: "GF", num: 1 },
          { t: "GC", num: 1 }, { t: "Pts", num: 1 }],
-        [["En casa", casa], ["Fuera", fuera]].map(function (fila) {
+        [["🏠 En casa", casa], ["🚌 Fuera", fuera]].map(function (fila) {
           var r = fila[1];
           return "<tr><td><strong>" + fila[0] + '</strong></td><td class="num">' + r.pj +
             '</td><td class="num">' + r.g + "-" + r.e + "-" + r.p + '</td><td class="num">' +

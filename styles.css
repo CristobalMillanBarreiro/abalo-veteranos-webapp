@@ -72,3 +72,11 @@ a{color:var(--red)}
 .record-stat small{display:block;color:var(--muted);margin-top:1px}
 .record-list p{margin:4px 0 0}
 @media (prefers-color-scheme:dark){.record-stat{background:#26262b}.record-stat strong{color:#9fc2e8}}
+
+th.center{text-align:center}
+.estado-cell{text-align:center;vertical-align:middle}
+.estado-cell .badge{text-align:center}
+.icono{font-size:1.05em}
+tr.lider-goleador{background:#fff8e1}
+.record-icon{display:block;font-size:1.25rem;line-height:1.2;margin-bottom:2px}
+@media (prefers-color-scheme:dark){tr.lider-goleador{background:#332b12}}

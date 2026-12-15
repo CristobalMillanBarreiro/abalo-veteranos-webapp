@@ -128,3 +128,21 @@ tr.lider-goleador{background:#fff8e1}
 .player-grid span{font-size:.78rem;color:var(--muted)}
 @media (prefers-color-scheme:dark){.cal-j{color:#9fc2e8}.player-grid div{background:#26262b}}
 @media (max-width:430px){.cal-detail{padding-left:8px}.player-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* Ajustes próximo partido / calendario / plantilla / récord */
+[hidden]{display:none!important}
+.weather{margin-top:12px;line-height:1.5}
+.compartir-wrap{display:flex;justify-content:flex-start}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:5px;margin:10px 0 2px;padding:6px 12px;border-radius:999px;background:#25d366;color:#07351a;text-decoration:none;font-weight:700;font-size:.86rem;line-height:1.2;box-shadow:none}
+.whatsapp-btn:active{transform:scale(.97)}
+.whatsapp-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.record-match{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.record-team{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.record-crest{width:32px;height:32px;flex:0 0 32px;border-radius:8px}
+.record-score{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:430px){
+  .record-destacado p{font-size:1.16rem}
+  .record-crest{width:28px;height:28px;flex-basis:28px}
+  .cal-head{gap:8px}
+  .cal-j{flex-basis:34px}
+}

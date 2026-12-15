@@ -234,6 +234,31 @@
         "</span><strong>" + esc(valor) + "</strong><span>" +
         esc(etiqueta) + "</span>" + (detalle ? "<small>" + esc(detalle) + "</small>" : "") + "</div>";
     }
+    function escudoDe(nombre) {
+      function norm(x) {
+        return String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+      }
+      var n = norm(nombre), filas = D.clasificacionCompleta || D.clasificacion || [];
+      for (var i = 0; i < filas.length; i++) {
+        var e = norm(filas[i].equipo);
+        if (e === n || e.indexOf(n) === 0 || n.indexOf(e) === 0) return filas[i].escudo || null;
+      }
+      return null;
+    }
+    function nombreConEscudo(nombre) {
+      var escudo = escudoDe(nombre);
+      var img = escudo
+        ? '<img class="team-crest record-crest" src="' + esc(escudo) + '" alt="Escudo de ' + esc(nombre) + '" loading="lazy">'
+        : '<span class="team-crest team-crest-fallback record-crest" aria-hidden="true">' + esc(iniciales(nombre)) + "</span>";
+      return '<span class="record-team">' + img + "<span>" + esc(nombre) + "</span></span>";
+    }
+    function partidoConEscudos(partido) {
+      var m = String(partido || "").match(/^(.+?)\s+(\d+\s*-\s*\d+)\s+(.+)$/);
+      if (!m) return esc(partido);
+      return '<span class="record-match">' + nombreConEscudo(m[1]) +
+        '<strong class="record-score">' + esc(m[2]) + "</strong>" + nombreConEscudo(m[3]) + "</span>";
+    }
     el("record-rachas").innerHTML =
       '<p class="record-lead"><strong>' + total.pj + " partidos · " + fmtResumen(total) +
       " · " + total.pts + " puntos</strong><br>" + total.gf + " goles a favor · " +
@@ -251,10 +276,10 @@
       '<div class="record-list">' +
       (mayorVictoria ? '<div class="result record-destacado"><div class="r-head"><strong>🔥 Mayor victoria</strong><span class="r-date">J' +
         mayorVictoria.jornada + " · " + esc(mayorVictoria.fecha) + "</span></div><p>" +
-        esc(mayorVictoria.partido) + "</p></div>" : "") +
+        partidoConEscudos(mayorVictoria.partido) + "</p></div>" : "") +
       (peorDerrota ? '<div class="result record-destacado"><div class="r-head"><strong>📉 Peor derrota</strong><span class="r-date">J' +
         peorDerrota.jornada + " · " + esc(peorDerrota.fecha) + "</span></div><p>" +
-        esc(peorDerrota.partido) + "</p></div>" : "") +
+        partidoConEscudos(peorDerrota.partido) + "</p></div>" : "") +
       "</div>" +
       table(
         [{ t: "" }, { t: "PJ", num: 1 }, { t: "G-E-P", num: 1 }, { t: "GF", num: 1 },
@@ -291,8 +316,16 @@
       filaCmp("Goles favor/contra",A.gf+"/"+A.gc,V.gf+"/"+V.gc),
       filaCmp("Últimos 5",A.racha,V.racha)]);
   }
-  // Calendario desplegable
-  el("lista-calendario").innerHTML = cal.map(function(m){
+  // Calendario: visibles las 5 jornadas de la más nueva a la más antigua
+  // alrededor del próximo partido (p. ej. J15-J11); desplegable con la
+  // temporada completa en orden J30 -> J1.
+  var calDesc = cal.slice().sort(function(a,b){return b.jornada-a.jornada;});
+  var proximaJornada = (cal.filter(function(m){return !m.jugado;})[0] || cal[cal.length-1] || {}).jornada || 1;
+  var primeraVisible = Math.min(Math.max(proximaJornada + 2, 5), cal.length);
+  var jornadasVisibles = {};
+  for (var jv = primeraVisible; jv > primeraVisible - 5 && jv >= 1; jv--) jornadasVisibles[jv] = true;
+  el("lista-calendario").innerHTML = calDesc.map(function(m){
+    var extraCal = !jornadasVisibles[m.jornada];
     var jugado=m.jugado, marcador=jugado?m.golesLocal+"-"+m.golesVisitante:"vs";
     var ida=cal.filter(function(x){return x.jornada!==m.jornada && rivalDe(x)===rivalDe(m);})[0];
     var hist=ida?(ida.jugado?"Ida/vuelta J"+ida.jornada+": "+ida.local+" "+ida.golesLocal+"-"+ida.golesVisitante+" "+ida.visitante
@@ -310,17 +343,25 @@
         (m.campo?'<p>📍 '+esc(m.campo)+' <a class="maps-chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+
           encodeURIComponent(m.campo)+'">🗺️ Cómo llegar</a></p>':"<p>📍 Campo por confirmar</p>");
     }
-    return '<div class="cal-item"><button type="button" class="cal-head" aria-expanded="false">'+
+    return '<div class="cal-item' + (extraCal ? " fila-extra" : "") + '"' + (extraCal ? " hidden" : "") +
+      '><button type="button" class="cal-head" aria-expanded="false">'+
       '<span class="cal-j">J'+m.jornada+'</span><span class="cal-teams">'+esc(m.local)+' <strong>'+marcador+'</strong> '+esc(m.visitante)+
       '<small>'+esc(fechaCorta(m))+(m.campo?' · '+esc(m.campo):'')+'</small></span><span aria-hidden="true">▾</span></button>'+
       '<div class="cal-detail" hidden>'+detalle+(hist?'<p class="note">🔁 '+esc(hist)+'</p>':'')+'</div></div>';
-  }).join("");
+  }).join("") +
+    (cal.length > 5
+      ? '<button type="button" class="toggle-btn" id="toggle-calendario" aria-expanded="false" aria-controls="lista-calendario">Ver calendario completo</button>'
+      : "");
   el("nota-calendario").textContent=D.notaCalendario||"";
   // Plantilla desplegable
-  var plantilla=(D.plantilla||[]).slice().sort(function(a,b){return b.pj-a.pj||b.goles-a.goles;});
-  el("lista-plantilla").innerHTML=plantilla.map(function(j){
+  var plantilla=(D.plantilla||[]).slice().sort(function(a,b){
+    return String(a.jugador).localeCompare(String(b.jugador), "es", {sensitivity:"base"});
+  });
+  el("lista-plantilla").innerHTML=plantilla.map(function(j, idxPlantilla){
     var estado=j.ciclo>=4?"Apercibido":(j.ciclo===3?"A 2 del ciclo":"Sin riesgo");
-    return '<div class="cal-item"><button type="button" class="cal-head" aria-expanded="false">'+
+    return '<div class="cal-item' + (idxPlantilla >= 5 ? " fila-extra" : "") + '"' +
+      (idxPlantilla >= 5 ? " hidden" : "") +
+      '><button type="button" class="cal-head" aria-expanded="false">'+
       '<span class="cal-teams"><strong>'+esc(j.jugador)+'</strong><small>'+j.pj+' partidos · '+j.goles+' goles · '+j.amarillas+'🟨 '+j.rojas+'🟥</small></span><span aria-hidden="true">▾</span></button>'+
       '<div class="cal-detail" hidden><div class="player-grid">'+
       '<div><strong>'+j.pj+'</strong><span>Partidos</span></div><div><strong>'+(j.titular==null?"—":j.titular)+'</strong><span>Titular</span></div>'+
@@ -328,7 +369,10 @@
       '<div><strong>'+j.amarillas+'</strong><span>Amarillas</span></div><div><strong>'+j.rojas+'</strong><span>Rojas</span></div>'+
       '<div><strong>'+j.ciclo+'/5</strong><span>Ciclo</span></div><div><strong>'+estado+'</strong><span>Estado</span></div></div>'+
       (j.nota?'<p class="note">'+esc(j.nota)+'</p>':'')+'</div></div>';
-  }).join("");
+  }).join("") +
+    (plantilla.length > 5
+      ? '<button type="button" class="toggle-btn" id="toggle-plantilla" aria-expanded="false" aria-controls="lista-plantilla">Ver toda la plantilla</button>'
+      : "");
   document.querySelectorAll(".cal-head").forEach(function(btn){
     btn.addEventListener("click",function(){
       var det=btn.nextElementSibling, abierto=btn.getAttribute("aria-expanded")==="true";
@@ -358,6 +402,10 @@
     "Ver sanciones por jugador", "Ocultar sanciones por jugador");
   prepararToggle("toggle-asistencia", "tabla-asistencia",
     "Ver toda la asistencia", "Ver solo los 5 primeros");
+  prepararToggle("toggle-calendario", "lista-calendario",
+    "Ver calendario completo", "Ver solo 5 jornadas");
+  prepararToggle("toggle-plantilla", "lista-plantilla",
+    "Ver toda la plantilla", "Ver solo 5 jugadores");
 
   // Botón de cierre: en iOS una PWA instalada no siempre se puede cerrar
   // con window.close(); si sigue abierta, se muestra la ayuda para salir.

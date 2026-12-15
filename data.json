@@ -35,7 +35,10 @@
       "pj": 12,
       "dg": "+28",
       "pts": 31,
-      "escudo": "icons/equipos/o-revel.png"
+      "escudo": "icons/equipos/o-revel.png",
+      "g": 10,
+      "e": 1,
+      "p": 1
     },
     {
       "pos": 2,
@@ -43,7 +46,10 @@
       "pj": 12,
       "dg": "+38",
       "pts": 28,
-      "escudo": "icons/equipos/vilanova-fc.png"
+      "escudo": "icons/equipos/vilanova-fc.png",
+      "g": 9,
+      "e": 1,
+      "p": 2
     },
     {
       "pos": 3,
@@ -52,7 +58,10 @@
       "dg": "+16",
       "pts": 28,
       "propio": true,
-      "escudo": "icons/equipos/abalo-veteranos.png"
+      "escudo": "icons/equipos/abalo-veteranos.png",
+      "g": 9,
+      "e": 1,
+      "p": 2
     },
     {
       "pos": 4,
@@ -60,7 +69,10 @@
       "pj": 12,
       "dg": "+8",
       "pts": 22,
-      "escudo": "icons/equipos/chispa-segurpinche.png"
+      "escudo": "icons/equipos/chispa-segurpinche.png",
+      "g": 7,
+      "e": 1,
+      "p": 4
     },
     {
       "pos": 5,
@@ -68,7 +80,10 @@
       "pj": 12,
       "dg": "+12",
       "pts": 20,
-      "escudo": "icons/equipos/newport-cats-fc.png"
+      "escudo": "icons/equipos/newport-cats-fc.png",
+      "g": 6,
+      "e": 2,
+      "p": 4
     }
   ],
   "clasificacionCompleta": [
@@ -135,7 +150,8 @@
       "pj": 11,
       "g": 6,
       "e": 1,
-      "p": 4
+      "p": 4,
+      "escudo": "icons/equipos/meano-fc-bar-lage.png"
     },
     {
       "pos": 7,
@@ -144,7 +160,8 @@
       "pj": 11,
       "g": 5,
       "e": 3,
-      "p": 3
+      "p": 3,
+      "escudo": "icons/equipos/union-dena.png"
     },
     {
       "pos": 8,
@@ -153,7 +170,8 @@
       "pj": 11,
       "g": 4,
       "e": 3,
-      "p": 4
+      "p": 4,
+      "escudo": "icons/equipos/mosteiro.png"
     },
     {
       "pos": 9,
@@ -162,7 +180,8 @@
       "pj": 12,
       "g": 4,
       "e": 3,
-      "p": 5
+      "p": 5,
+      "escudo": "icons/equipos/san-antonino.png"
     },
     {
       "pos": 10,
@@ -171,7 +190,8 @@
       "pj": 12,
       "g": 5,
       "e": 0,
-      "p": 7
+      "p": 7,
+      "escudo": "icons/equipos/puentearnelas.png"
     },
     {
       "pos": 11,
@@ -180,7 +200,8 @@
       "pj": 12,
       "g": 4,
       "e": 1,
-      "p": 7
+      "p": 7,
+      "escudo": "icons/equipos/mar-del-norte.png"
     },
     {
       "pos": 12,
@@ -189,7 +210,8 @@
       "pj": 12,
       "g": 3,
       "e": 3,
-      "p": 6
+      "p": 6,
+      "escudo": "icons/equipos/armenteira.png"
     },
     {
       "pos": 13,
@@ -198,7 +220,8 @@
       "pj": 12,
       "g": 3,
       "e": 2,
-      "p": 7
+      "p": 7,
+      "escudo": "icons/equipos/portas.png"
     },
     {
       "pos": 14,
@@ -207,7 +230,8 @@
       "pj": 11,
       "g": 2,
       "e": 3,
-      "p": 6
+      "p": 6,
+      "escudo": "icons/equipos/zacande.png"
     },
     {
       "pos": 15,
@@ -216,7 +240,8 @@
       "pj": 12,
       "g": 2,
       "e": 1,
-      "p": 9
+      "p": 9,
+      "escudo": "icons/equipos/morana.png"
     },
     {
       "pos": 16,
@@ -225,7 +250,8 @@
       "pj": 12,
       "g": 2,
       "e": 0,
-      "p": 10
+      "p": 10,
+      "escudo": "icons/equipos/dorron.png"
     }
   ],
   "goleadores": [

@@ -31,12 +31,14 @@
     ' en Google Maps">' + esc(p.campo) + " 🗺️ Cómo llegar</a></div>" +
     "<div><span>👕 Equipación</span>" + esc(p.equipacion) + "</div>" +
     "<div><span>🏟️ Jornada</span>" + esc(p.jornada) + "</div>" +
+    '<div><span>🌦 Tiempo al partido</span><span class="tiempo-hora" id="tiempo-hora">Cargando…</span></div>' +
     "</div><p>" + esc(p.resumen) + "</p>";
 
   // Tiempo con Open-Meteo (sin clave). Si falla, queda el aviso.
   var codes = {0:"despejado",1:"mayormente despejado",2:"parcialmente nublado",3:"nublado",45:"niebla",48:"niebla",51:"llovizna ligera",53:"llovizna",55:"llovizna intensa",61:"lluvia ligera",63:"lluvia",65:"lluvia intensa",80:"chubascos ligeros",81:"chubascos",82:"chubascos fuertes",95:"tormenta"};
   var url = "https://api.open-meteo.com/v1/forecast?latitude=" + p.lat + "&longitude=" + p.lon +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max" +
+    "&hourly=temperature_2m,weather_code,precipitation_probability" +
     "&timezone=Europe%2FMadrid&start_date=" + p.fecha + "&end_date=" + p.fecha;
   fetch(url).then(function (r) { return r.json(); }).then(function (j) {
     var d = j.daily;
@@ -47,7 +49,29 @@
       "probabilidad de lluvia " + d.precipitation_probability_max[0] + " % (" +
       d.precipitation_sum[0] + " mm), viento máx. " + Math.round(d.wind_speed_10m_max[0]) + " km/h. " +
       '<span class="note">Fuente: Open-Meteo, se actualiza al abrir la página.</span>';
+    // Caja breve: hora del partido si consta; si no, franja 17-20 h.
+    var iconos = {0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️"};
+    var h = j.hourly, idx = [];
+    if (h && h.time) {
+      var horaNum = p.hora ? parseInt(String(p.hora).split(":")[0], 10) : null;
+      h.time.forEach(function (t, i) {
+        var hh = parseInt(t.slice(11, 13), 10);
+        if (horaNum != null ? hh === horaNum : (hh >= 17 && hh <= 20)) idx.push(i);
+      });
+    }
+    if (idx.length) {
+      var temps = idx.map(function (i) { return h.temperature_2m[i]; });
+      var probs = idx.map(function (i) { return h.precipitation_probability[i] || 0; });
+      var cod = h.weather_code[idx[Math.floor(idx.length / 2)]];
+      var tempTxt = idx.length > 1
+        ? Math.round(Math.min.apply(null, temps)) + "–" + Math.round(Math.max.apply(null, temps)) + " °C"
+        : Math.round(temps[0]) + " °C";
+      el("tiempo-hora").innerHTML = (iconos[cod] || "🌦️") + " " + esc(tempTxt) +
+        " · lluvia " + Math.max.apply(null, probs) + " %" +
+        (p.hora ? "" : '<br><span class="note">tarde 17–20 h, hora sin publicar</span>');
+    } else { el("tiempo-hora").textContent = "Sin previsión"; }
   }).catch(function () {
+    var th = el("tiempo-hora"); if (th) th.textContent = "Sin previsión";
     el("tiempo").innerHTML = "<strong>🌦 Tiempo:</strong> predicción no disponible ahora mismo para el " +
       esc(p.fechaTexto) + " en Catoira. Vuelve a abrir la página más cerca del partido.";
   });
@@ -69,15 +93,16 @@
     ? D.clasificacionCompleta : D.clasificacion;
   function filaClasificacion(r, extra) {
     var gep = (r.g != null && r.e != null && r.p != null) ? r.g + "-" + r.e + "-" + r.p : "—";
+    var pctVict = (r.g != null && r.pj) ? Math.round((r.g / r.pj) * 100) + " %" : "—";
     return '<tr class="' + (r.propio ? "propio " : "") + (extra ? "fila-extra" : "") + '"' +
       (extra ? ' hidden' : '') + '><td>' + r.pos + "</td><td>" + equipoConEscudo(r) +
       '</td><td class="num"><strong>' + r.pts + '</strong></td><td class="num">' +
       (r.pj == null ? "—" : r.pj) + '</td><td class="num">' + gep +
-      '</td><td class="num">' + esc(r.dg || "—") + "</td></tr>";
+      '</td><td class="num">' + pctVict + "</td></tr>";
   }
   el("tabla-clasificacion").innerHTML = table(
     [{ t: "#" }, { t: "Equipo" }, { t: "Pts", num: 1 }, { t: "PJ", num: 1 },
-     { t: "G-E-P", num: 1 }, { t: "DG", num: 1 }],
+     { t: "G-E-P", num: 1 }, { t: "% vict.", num: 1 }],
     clasCompleta.map(function (r, i) { return filaClasificacion(r, i >= 5); })) +
     (clasCompleta.length > 5
       ? '<button type="button" class="toggle-btn" id="toggle-clasificacion" aria-expanded="false" aria-controls="tabla-clasificacion">Ver clasificación completa</button>'
@@ -119,36 +144,46 @@
 
   el("tabla-tarjetas").innerHTML = table(
     [{ t: "Jugador" }, { t: "🟨", num: 1 }, { t: "🟥", num: 1 }, { t: "Ciclo" }, { t: "Estado", center: 1 }],
-    D.tarjetas.map(function (t) {
-      return "<tr><td>" + esc(t.jugador) +
+    D.tarjetas.map(function (t, i) {
+      return '<tr class="' + (i >= 5 ? "fila-extra" : "") + '"' + (i >= 5 ? " hidden" : "") + "><td>" + esc(t.jugador) +
         (t.nota ? '<br><span class="note">' + esc(t.nota) + "</span>" : "") +
         '</td><td class="num">' + t.amarillas + '</td><td class="num">' + t.rojas +
         "</td><td>" + cycleDots(t.ciclo) + " " + t.ciclo + '/5</td><td class="estado-cell">' + estadoCiclo(t) + "</td></tr>";
     })) +
+    (D.tarjetas.length > 5
+      ? '<button type="button" class="toggle-btn" id="toggle-tarjetas" aria-expanded="false" aria-controls="tabla-tarjetas">Ver todas las tarjetas</button>'
+      : "") +
     '<p class="note">Total equipo hasta la J' + D.tarjetasTotal.hastaJornada + ": " +
     D.tarjetasTotal.amarillas + " amarillas y " + D.tarjetasTotal.rojas + " rojas.</p>";
 
   // Sanciones
-  el("lista-sanciones").innerHTML = D.sanciones.map(function (s) {
+  el("lista-sanciones").innerHTML = D.sanciones.map(function (s, i) {
     var badge = s.estado === "confirmada"
       ? '<span class="badge ok">Confirmada</span>'
       : '<span class="badge amber">Posible / por confirmar</span>';
-    return '<div class="result"><div class="r-head"><strong>' + esc(s.jugador) + "</strong>" + badge +
+    return '<div class="result' + (i >= 1 ? " fila-extra" : "") + '"' + (i >= 1 ? " hidden" : "") +
+      '><div class="r-head"><strong>' + esc(s.jugador) + "</strong>" + badge +
       "</div><p>" + esc(s.descripcion) + "</p></div>";
-  }).join("");
+  }).join("") +
+    (D.sanciones.length > 1
+      ? '<button type="button" class="toggle-btn" id="toggle-sanciones" aria-expanded="false" aria-controls="lista-sanciones">Ver sanciones por jugador</button>'
+      : "");
 
   // Asistencia
   var total = D.partidosEquipo || 12;
   var asistencia = D.asistencia.slice().sort(function (a, b) { return b.pj - a.pj; });
   el("tabla-asistencia").innerHTML = table(
     [{ t: "Jugador" }, { t: "Partidos", num: 1 }, { t: "%", num: 1 }, { t: "" }],
-    asistencia.map(function (a) {
+    asistencia.map(function (a, i) {
       var pct = Math.round((a.pj / total) * 100);
-      return "<tr><td>" + esc(a.jugador) +
+      return '<tr class="' + (i >= 5 ? "fila-extra" : "") + '"' + (i >= 5 ? " hidden" : "") + "><td>" + esc(a.jugador) +
         (a.nota ? '<br><span class="note">' + esc(a.nota) + "</span>" : "") +
         '</td><td class="num">' + a.pj + "/" + total + '</td><td class="num">' + pct +
         '%</td><td><div class="bar"><i style="width:' + pct + '%"></i></div></td></tr>';
-    }));
+    })) +
+    (asistencia.length > 5
+      ? '<button type="button" class="toggle-btn" id="toggle-asistencia" aria-expanded="false" aria-controls="tabla-asistencia">Ver toda la asistencia</button>'
+      : "");
   el("nota-asistencia").textContent = D.notaAsistencia || "";
 
   // Récord y rachas: se calculan desde los resultados registrados en
@@ -218,10 +253,10 @@
       stat("🏅", rachaMaxima(function (x) { return x.res === "G"; }), "mejor racha de victorias", "esta temporada") +
       "</div>" +
       '<div class="record-list">' +
-      (mayorVictoria ? '<div class="result"><div class="r-head"><strong>🔥 Mayor victoria</strong><span class="r-date">J' +
+      (mayorVictoria ? '<div class="result record-destacado"><div class="r-head"><strong>🔥 Mayor victoria</strong><span class="r-date">J' +
         mayorVictoria.jornada + " · " + esc(mayorVictoria.fecha) + "</span></div><p>" +
         esc(mayorVictoria.partido) + "</p></div>" : "") +
-      (peorDerrota ? '<div class="result"><div class="r-head"><strong>📉 Peor derrota</strong><span class="r-date">J' +
+      (peorDerrota ? '<div class="result record-destacado"><div class="r-head"><strong>📉 Peor derrota</strong><span class="r-date">J' +
         peorDerrota.jornada + " · " + esc(peorDerrota.fecha) + "</span></div><p>" +
         esc(peorDerrota.partido) + "</p></div>" : "") +
       "</div>" +
@@ -252,6 +287,12 @@
     "Ver clasificación completa", "Ver solo los 5 primeros");
   prepararToggle("toggle-goleadores", "tabla-goleadores",
     "Ver todos los goleadores", "Ver solo los 5 primeros");
+  prepararToggle("toggle-tarjetas", "tabla-tarjetas",
+    "Ver todas las tarjetas", "Ver solo los 5 primeros");
+  prepararToggle("toggle-sanciones", "lista-sanciones",
+    "Ver sanciones por jugador", "Ocultar sanciones por jugador");
+  prepararToggle("toggle-asistencia", "tabla-asistencia",
+    "Ver toda la asistencia", "Ver solo los 5 primeros");
 
   // Botón de cierre: en iOS una PWA instalada no siempre se puede cerrar
   // con window.close(); si sigue abierta, se muestra la ayuda para salir.

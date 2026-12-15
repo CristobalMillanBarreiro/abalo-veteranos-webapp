@@ -80,3 +80,9 @@ th.center{text-align:center}
 tr.lider-goleador{background:#fff8e1}
 .record-icon{display:block;font-size:1.25rem;line-height:1.2;margin-bottom:2px}
 @media (prefers-color-scheme:dark){tr.lider-goleador{background:#332b12}}
+
+.toggle-btn{display:block;width:100%;margin-top:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:650;cursor:pointer;min-height:44px}
+.toggle-btn:active{transform:scale(.99)}
+.toggle-btn:focus-visible,.maps-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.maps-link{font-weight:650;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:480px){#tabla-clasificacion table{font-size:.9rem}#tabla-clasificacion th,#tabla-clasificacion td{padding:7px 3px}.team-crest{width:22px;height:22px;flex-basis:22px}}

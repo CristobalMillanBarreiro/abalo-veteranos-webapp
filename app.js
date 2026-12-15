@@ -25,7 +25,10 @@
     '<div class="match-meta">' +
     "<div><span>📅 Fecha</span>" + esc(p.fechaTexto) + "</div>" +
     "<div><span>🕖 Hora</span>" + esc(p.hora ? p.hora : p.horaTexto) + "</div>" +
-    "<div><span>📍 Campo</span>" + esc(p.campo) + "</div>" +
+    '<div><span>📍 Campo</span><a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent(p.campo + " " + (p.lat != null && p.lon != null ? p.lat + "," + p.lon : "")) +
+    '" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a ' + esc(p.campo) +
+    ' en Google Maps">' + esc(p.campo) + " 🗺️ Cómo llegar</a></div>" +
     "<div><span>👕 Equipación</span>" + esc(p.equipacion) + "</div>" +
     "<div><span>🏟️ Jornada</span>" + esc(p.jornada) + "</div>" +
     "</div><p>" + esc(p.resumen) + "</p>";
@@ -62,28 +65,37 @@
       : '<span class="team-crest team-crest-fallback" aria-hidden="true">' + esc(iniciales(r.equipo)) + "</span>";
     return '<span class="team-cell">' + img + "<span>" + esc(r.equipo) + "</span></span>";
   }
-  // PJ/DG solo si constan para todos; si la fuente oficial solo da puntos
-  // de algún equipo, no se inventan y se muestran solo posición/equipo/puntos.
-  var conDetalle = D.clasificacion.every(function (r) { return r.pj != null && r.dg != null; });
+  var clasCompleta = (D.clasificacionCompleta && D.clasificacionCompleta.length)
+    ? D.clasificacionCompleta : D.clasificacion;
+  function filaClasificacion(r, extra) {
+    var gep = (r.g != null && r.e != null && r.p != null) ? r.g + "-" + r.e + "-" + r.p : "—";
+    return '<tr class="' + (r.propio ? "propio " : "") + (extra ? "fila-extra" : "") + '"' +
+      (extra ? ' hidden' : '') + '><td>' + r.pos + "</td><td>" + equipoConEscudo(r) +
+      '</td><td class="num"><strong>' + r.pts + '</strong></td><td class="num">' +
+      (r.pj == null ? "—" : r.pj) + '</td><td class="num">' + gep +
+      '</td><td class="num">' + esc(r.dg || "—") + "</td></tr>";
+  }
   el("tabla-clasificacion").innerHTML = table(
-    conDetalle
-      ? [{ t: "#" }, { t: "Equipo" }, { t: "Pts", num: 1 }, { t: "PJ", num: 1 }, { t: "DG", num: 1 }]
-      : [{ t: "#" }, { t: "Equipo" }, { t: "Pts", num: 1 }],
-    D.clasificacion.map(function (r) {
-      return '<tr class="' + (r.propio ? "propio" : "") + '"><td>' + r.pos + "</td><td>" +
-        equipoConEscudo(r) + '</td><td class="num"><strong>' + r.pts + "</strong></td>" +
-        (conDetalle ? '<td class="num">' + r.pj + '</td><td class="num">' + esc(r.dg) + "</td>" : "") +
-        "</tr>";
-    }));
+    [{ t: "#" }, { t: "Equipo" }, { t: "Pts", num: 1 }, { t: "PJ", num: 1 },
+     { t: "G-E-P", num: 1 }, { t: "DG", num: 1 }],
+    clasCompleta.map(function (r, i) { return filaClasificacion(r, i >= 5); })) +
+    (clasCompleta.length > 5
+      ? '<button type="button" class="toggle-btn" id="toggle-clasificacion" aria-expanded="false" aria-controls="tabla-clasificacion">Ver clasificación completa</button>'
+      : "") +
+    (D.notaClasificacion ? '<p class="note">' + esc(D.notaClasificacion) + "</p>" : "") +
+    (D.clasificacionCompletaNota ? '<p class="note">' + esc(D.clasificacionCompletaNota) + "</p>" : "");
 
   // Goleadores
   el("tabla-goleadores").innerHTML = table(
     [{ t: "#" }, { t: "Jugador" }, { t: "PJ", num: 1 }, { t: "Pen.", num: 1 }, { t: "Goles", num: 1 }],
     D.goleadores.map(function (g, i) {
-      return '<tr class="' + (i === 0 ? "lider-goleador" : "") + '"><td>' + (i + 1) + "</td><td>" + (i === 0 ? '<span class="icono" title="Máximo goleador" aria-label="Máximo goleador">🏆</span> ' : "") + esc(g.jugador) + '</td><td class="num">' +
+      return '<tr class="' + (i === 0 ? "lider-goleador " : "") + (i >= 5 ? "fila-extra" : "") + '"' + (i >= 5 ? " hidden" : "") + '><td>' + (i + 1) + "</td><td>" + (i === 0 ? '<span class="icono" title="Máximo goleador" aria-label="Máximo goleador">🏆</span> ' : "") + esc(g.jugador) + '</td><td class="num">' +
         (g.pj == null ? "—" : g.pj) + '</td><td class="num">' + (g.penaltis || 0) +
         '</td><td class="num"><strong>' + g.goles + "</strong></td></tr>";
-    }));
+    })) +
+    (D.goleadores.length > 5
+      ? '<button type="button" class="toggle-btn" id="toggle-goleadores" aria-expanded="false" aria-controls="tabla-goleadores">Ver todos los goleadores</button>'
+      : "");
   el("nota-goleadores").textContent = D.notaGoleadores || "";
 
   // Tarjetas + ciclo
@@ -223,6 +235,23 @@
             r.gf + '</td><td class="num">' + r.gc + '</td><td class="num">' + r.pts + "</td></tr>";
         }));
   }
+
+  // Desplegables: clasificación completa y todos los goleadores
+  function prepararToggle(idBtn, idContenedor, textoAbrir, textoCerrar) {
+    var btn = el(idBtn);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var abierto = btn.getAttribute("aria-expanded") === "true";
+      var filas = el(idContenedor).querySelectorAll(".fila-extra");
+      filas.forEach(function (f) { f.hidden = abierto; });
+      btn.setAttribute("aria-expanded", String(!abierto));
+      btn.textContent = abierto ? textoAbrir : textoCerrar;
+    });
+  }
+  prepararToggle("toggle-clasificacion", "tabla-clasificacion",
+    "Ver clasificación completa", "Ver solo los 5 primeros");
+  prepararToggle("toggle-goleadores", "tabla-goleadores",
+    "Ver todos los goleadores", "Ver solo los 5 primeros");
 
   // Botón de cierre: en iOS una PWA instalada no siempre se puede cerrar
   // con window.close(); si sigue abierta, se muestra la ayuda para salir.

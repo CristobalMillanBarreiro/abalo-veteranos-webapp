@@ -71,6 +71,163 @@
       "escudo": "icons/equipos/newport-cats-fc.png"
     }
   ],
+  "clasificacionCompleta": [
+    {
+      "pos": 1,
+      "equipo": "O Revel",
+      "pts": 31,
+      "pj": 12,
+      "g": 10,
+      "e": 1,
+      "p": 1,
+      "dg": "+28",
+      "escudo": "icons/equipos/o-revel.png"
+    },
+    {
+      "pos": 2,
+      "equipo": "Vilanova F.C.",
+      "pts": 28,
+      "pj": 12,
+      "g": 9,
+      "e": 1,
+      "p": 2,
+      "dg": "+38",
+      "escudo": "icons/equipos/vilanova-fc.png"
+    },
+    {
+      "pos": 3,
+      "equipo": "Abalo Veteranos",
+      "pts": 28,
+      "pj": 12,
+      "g": 9,
+      "e": 1,
+      "p": 2,
+      "dg": "+16",
+      "escudo": "icons/equipos/abalo-veteranos.png",
+      "propio": true
+    },
+    {
+      "pos": 4,
+      "equipo": "Chispa Segurpinche",
+      "pts": 22,
+      "pj": 12,
+      "g": 7,
+      "e": 1,
+      "p": 4,
+      "dg": "+8",
+      "escudo": "icons/equipos/chispa-segurpinche.png"
+    },
+    {
+      "pos": 5,
+      "equipo": "Newport Cats FC",
+      "pts": 20,
+      "pj": 12,
+      "g": 6,
+      "e": 2,
+      "p": 4,
+      "dg": "+12",
+      "escudo": "icons/equipos/newport-cats-fc.png"
+    },
+    {
+      "pos": 6,
+      "equipo": "Meaño F.C.- Bar Lage",
+      "pts": 19,
+      "pj": 11,
+      "g": 6,
+      "e": 1,
+      "p": 4
+    },
+    {
+      "pos": 7,
+      "equipo": "Unión Dena C.F. Veteranos",
+      "pts": 18,
+      "pj": 11,
+      "g": 5,
+      "e": 3,
+      "p": 3
+    },
+    {
+      "pos": 8,
+      "equipo": "C.D. Mosteiro-Bar Maypa",
+      "pts": 15,
+      "pj": 11,
+      "g": 4,
+      "e": 3,
+      "p": 4
+    },
+    {
+      "pos": 9,
+      "equipo": "San Antoniño C.F.V.",
+      "pts": 15,
+      "pj": 12,
+      "g": 4,
+      "e": 3,
+      "p": 5
+    },
+    {
+      "pos": 10,
+      "equipo": "S.D. Puentearnelas",
+      "pts": 15,
+      "pj": 12,
+      "g": 5,
+      "e": 0,
+      "p": 7
+    },
+    {
+      "pos": 11,
+      "equipo": "Mar del Norte Veteranos",
+      "pts": 13,
+      "pj": 12,
+      "g": 4,
+      "e": 1,
+      "p": 7
+    },
+    {
+      "pos": 12,
+      "equipo": "Armenteira Veteranos",
+      "pts": 12,
+      "pj": 12,
+      "g": 3,
+      "e": 3,
+      "p": 6
+    },
+    {
+      "pos": 13,
+      "equipo": "C.D. Portas Vet.",
+      "pts": 11,
+      "pj": 12,
+      "g": 3,
+      "e": 2,
+      "p": 7
+    },
+    {
+      "pos": 14,
+      "equipo": "Zacande-Terras de Curro",
+      "pts": 9,
+      "pj": 11,
+      "g": 2,
+      "e": 3,
+      "p": 6
+    },
+    {
+      "pos": 15,
+      "equipo": "Moraña C.F.",
+      "pts": 7,
+      "pj": 12,
+      "g": 2,
+      "e": 1,
+      "p": 9
+    },
+    {
+      "pos": 16,
+      "equipo": "Dorrón C.F. Veteranos",
+      "pts": 3,
+      "pj": 12,
+      "g": 2,
+      "e": 0,
+      "p": 10
+    }
+  ],
   "goleadores": [
     {
       "jugador": "Carlos Loureiro Lopez",
@@ -474,5 +631,6 @@
       "partido": "Chispa Segurpinche 2-0 Abalo Veteranos"
     }
   ],
-  "fuente": "https://www.basegol.com/galicia/equipo/abalo-veteranos/veteranos-segunda-galicia"
+  "fuente": "https://www.basegol.com/galicia/equipo/abalo-veteranos/veteranos-segunda-galicia",
+  "notaClasificacion": "Dorrón suma 2 victorias pero figura con 3 puntos en la clasificación oficial."
 }

@@ -1,4 +1,3 @@
-// Generado desde data.json por scripts/update_basegol.py. Edita data.json.
 window.ABALO_DATA = {
   "actualizado": "2026-12-15",
   "temporada": "2026-2027",
@@ -57,19 +56,19 @@ window.ABALO_DATA = {
     },
     {
       "pos": 4,
-      "equipo": "Villalonga",
-      "pj": null,
-      "dg": null,
-      "pts": 27,
-      "escudo": "icons/equipos/villalonga.png"
+      "equipo": "Chispa Segurpinche",
+      "pj": 12,
+      "dg": "+8",
+      "pts": 22,
+      "escudo": "icons/equipos/chispa-segurpinche.png"
     },
     {
       "pos": 5,
-      "equipo": "Celtiga",
-      "pj": null,
-      "dg": null,
-      "pts": 24,
-      "escudo": "icons/equipos/celtiga.png"
+      "equipo": "Newport Cats FC",
+      "pj": 12,
+      "dg": "+12",
+      "pts": 20,
+      "escudo": "icons/equipos/newport-cats-fc.png"
     }
   ],
   "goleadores": [

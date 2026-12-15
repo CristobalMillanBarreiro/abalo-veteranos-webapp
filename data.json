@@ -106,7 +106,7 @@
       "jugador": "Pablo Cudillero Conde",
       "goles": 2,
       "penaltis": 1,
-      "pj": null
+      "pj": 8
     }
   ],
   "notaGoleadores": "Tras la J12 (top público de BaseGol + Pablo Cudillero con 2). Quedan 9 goles de jugadores fuera del top-5 sin desglose público y 1 gol sin goleador en el acta o en propia puerta; Vicente Lago marcó en la J12.",
@@ -264,8 +264,13 @@
     },
     {
       "jugador": "Jose Manuel Torres Catoira",
-      "pj": 1,
-      "nota": "Portero · 0 goles encajados · 1 portería a cero"
+      "pj": 9,
+      "nota": "7 titular · 1 como portero (portería a cero) · resto de campo"
+    },
+    {
+      "jugador": "Pablo Cudillero Conde",
+      "pj": 8,
+      "nota": "6 titular · 2 suplente"
     }
   ],
   "partidosEquipo": 12,

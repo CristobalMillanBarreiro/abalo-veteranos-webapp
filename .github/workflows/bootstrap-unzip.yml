@@ -1,0 +1,41 @@
+name: Bootstrap unzip
+
+on:
+  push:
+    paths:
+      - "abalo-veteranos-webapp.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraer el contenido de la web-app
+        run: |
+          set -e
+          mkdir -p /tmp/extract
+          unzip -o abalo-veteranos-webapp.zip -d /tmp/extract
+          INDEX=$(find /tmp/extract -path "*/__MACOSX/*" -prune -o -name index.html -print | head -n 1)
+          test -n "$INDEX"
+          SRC=$(dirname "$INDEX")
+          echo "Carpeta origen: $SRC"
+          cp -a "$SRC"/. .
+          rm -rf __MACOSX
+          mkdir -p _workflow_pendiente
+          for f in .github/workflows/*.yml .github/workflows/*.yaml; do
+            [ -e "$f" ] || continue
+            case "$(basename "$f")" in
+              bootstrap-unzip.yml) ;;
+              *) mv "$f" _workflow_pendiente/ ;;
+            esac
+          done
+          rm -f abalo-veteranos-webapp.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Subir contenido de la web-app" || echo "Sin cambios"
+          git push

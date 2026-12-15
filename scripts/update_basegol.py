@@ -134,6 +134,8 @@ def main():
         return 0
 
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    # clasificacionCompleta (16 equipos, revisada a mano) se conserva tal
+    # cual: el top público de BaseGol no debe borrarla.
     data["equipo"].update(parsed["equipo"])
     if parsed.get("clasificacion"):
         # Conserva los escudos locales (icons/equipos/) ya asignados por equipo;
@@ -179,6 +181,10 @@ def main():
     jugados = parsed["equipo"]["jugados"]
     registrados = data.get("partidosEquipo") or 0
     if jugados > registrados:
+        if data.get("clasificacionCompleta"):
+            data["clasificacionCompletaNota"] = (
+                f"Clasificación completa hasta la J{registrados}, pendiente "
+                f"de actualizar con la J{jugados}.")
         data["notaGoleadores"] = (
             f"Top público actualizado tras la J{jugados}; el desglose completo "
             f"consta hasta la J{registrados}, pendiente de revisar el acta. "

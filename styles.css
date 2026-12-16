@@ -136,8 +136,8 @@ tr.lider-goleador{background:#fff8e1}
 .whatsapp-btn{display:inline-flex;align-items:center;gap:5px;margin:10px 0 2px;padding:6px 12px;border-radius:999px;background:#25d366;color:#07351a;text-decoration:none;font-weight:700;font-size:.86rem;line-height:1.2;box-shadow:none}
 .whatsapp-btn:active{transform:scale(.97)}
 .whatsapp-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.record-match{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
-.record-team{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.record-match{display:flex;align-items:center;flex-wrap:nowrap;gap:6px 8px;white-space:nowrap}
+.record-team{display:inline-flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
 .record-crest{width:32px;height:32px;flex:0 0 32px;border-radius:8px}
 .record-score{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:430px){
@@ -145,4 +145,14 @@ tr.lider-goleador{background:#fff8e1}
   .record-crest{width:28px;height:28px;flex-basis:28px}
   .cal-head{gap:8px}
   .cal-j{flex-basis:34px}
+}
+
+/* Mayor victoria / peor derrota: una sola línea en móvil */
+.record-destacado p{font-size:clamp(.98rem,4.7vw,1.28rem);white-space:nowrap;overflow:hidden}
+.record-match{max-width:100%}
+@media (max-width:430px){
+  .record-destacado p{font-size:clamp(.9rem,4.25vw,1.16rem)}
+  .record-match{gap:5px 6px}
+  .record-team{gap:5px}
+  .record-crest{width:25px;height:25px;flex-basis:25px}
 }

@@ -246,12 +246,18 @@
       }
       return null;
     }
+    function nombreCorto(nombre) {
+      return String(nombre || "")
+        .replace(/\bAbalo Veteranos\b/g, "Abalo")
+        .replace(/\bMar del Norte Veteranos\b/g, "Mar del Norte")
+        .replace(/\bNewport Cats FC\b/g, "Newport Cats");
+    }
     function nombreConEscudo(nombre) {
       var escudo = escudoDe(nombre);
       var img = escudo
         ? '<img class="team-crest record-crest" src="' + esc(escudo) + '" alt="Escudo de ' + esc(nombre) + '" loading="lazy">'
         : '<span class="team-crest team-crest-fallback record-crest" aria-hidden="true">' + esc(iniciales(nombre)) + "</span>";
-      return '<span class="record-team">' + img + "<span>" + esc(nombre) + "</span></span>";
+      return '<span class="record-team">' + img + "<span>" + esc(nombreCorto(nombre)) + "</span></span>";
     }
     function partidoConEscudos(partido) {
       var m = String(partido || "").match(/^(.+?)\s+(\d+\s*-\s*\d+)\s+(.+)$/);
@@ -352,19 +358,19 @@
     (cal.length > 5
       ? '<button type="button" class="toggle-btn" id="toggle-calendario" aria-expanded="false" aria-controls="lista-calendario">Ver calendario completo</button>'
       : "");
-  el("nota-calendario").textContent=D.notaCalendario||"";
   // Plantilla desplegable
   var plantilla=(D.plantilla||[]).slice().sort(function(a,b){
     return String(a.jugador).localeCompare(String(b.jugador), "es", {sensitivity:"base"});
   });
   el("lista-plantilla").innerHTML=plantilla.map(function(j, idxPlantilla){
     var estado=j.ciclo>=4?"Apercibido":(j.ciclo===3?"A 2 del ciclo":"Sin riesgo");
+    var pctAsistencia=total?Math.round((j.pj/total)*100):0;
     return '<div class="cal-item' + (idxPlantilla >= 5 ? " fila-extra" : "") + '"' +
       (idxPlantilla >= 5 ? " hidden" : "") +
       '><button type="button" class="cal-head" aria-expanded="false">'+
-      '<span class="cal-teams"><strong>'+esc(j.jugador)+'</strong><small>'+j.pj+' partidos · '+j.goles+' goles · '+j.amarillas+'🟨 '+j.rojas+'🟥</small></span><span aria-hidden="true">▾</span></button>'+
+      '<span class="cal-teams"><strong>'+esc(j.jugador)+'</strong><small>Asistencia '+j.pj+'/'+total+' · '+pctAsistencia+'% · '+j.goles+' goles · '+j.amarillas+'🟨 '+j.rojas+'🟥</small></span><span aria-hidden="true">▾</span></button>'+
       '<div class="cal-detail" hidden><div class="player-grid">'+
-      '<div><strong>'+j.pj+'</strong><span>Partidos</span></div><div><strong>'+(j.titular==null?"—":j.titular)+'</strong><span>Titular</span></div>'+
+      '<div><strong>'+j.pj+'/'+total+'</strong><span>Asistencia · '+pctAsistencia+'%</span></div><div><strong>'+(j.titular==null?"—":j.titular)+'</strong><span>Titular</span></div>'+
       '<div><strong>'+j.goles+'</strong><span>Goles</span></div><div><strong>'+j.penaltis+'</strong><span>Penaltis</span></div>'+
       '<div><strong>'+j.amarillas+'</strong><span>Amarillas</span></div><div><strong>'+j.rojas+'</strong><span>Rojas</span></div>'+
       '<div><strong>'+j.ciclo+'/5</strong><span>Ciclo</span></div><div><strong>'+estado+'</strong><span>Estado</span></div></div>'+

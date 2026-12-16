@@ -1,3 +1,4 @@
+// Generado desde data.json por scripts/update_basegol.py. Edita data.json.
 window.ABALO_DATA = {
   "actualizado": "2026-12-15",
   "temporada": "2026-2027",
@@ -964,7 +965,6 @@ window.ABALO_DATA = {
       "pendienteConfirmar": true
     }
   ],
-  "notaCalendario": "J1-J15 según BaseGol. J16-J30: vuelta en orden inverso a la ida, con fecha, hora y campo pendientes de confirmación oficial.",
   "plantilla": [
     {
       "jugador": "Vicente Lago Gey",

@@ -556,6 +556,48 @@
     el("cerrar-ayuda").addEventListener("click", function () { ayudaCerrar.hidden = true; });
   }
 
+  // Botón de recarga: si hay red, comprueba que la página responde, limpia
+  // la caché del service worker y lo desregistra para cargar todo de nuevo;
+  // sin red conserva la caché y recarga desde ella. Siempre vuelve a
+  // Partido y arriba (el script temprano de index.html lee #partido).
+  var btnRecargar = el("recargar-app");
+  if (btnRecargar) {
+    btnRecargar.addEventListener("click", function () {
+      if (btnRecargar.disabled) return;
+      btnRecargar.disabled = true;
+      btnRecargar.classList.add("girando");
+      var destino = location.pathname + "?r=" + Date.now() + "#partido";
+      function recargar() { location.replace(destino); }
+      function recargarDesdeCache() {
+        // Sin parámetro nuevo, para que el service worker encuentre la
+        // copia guardada si no hay red.
+        history.replaceState(null, "", location.pathname + "#partido");
+        location.reload();
+      }
+      if (!navigator.onLine || location.protocol.indexOf("http") !== 0) {
+        recargarDesdeCache();
+        return;
+      }
+      fetch(location.pathname + "?r=" + Date.now(), { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("sin respuesta válida");
+          var tareas = [];
+          if ("caches" in window) {
+            tareas.push(caches.keys().then(function (claves) {
+              return Promise.all(claves.map(function (k) { return caches.delete(k); }));
+            }));
+          }
+          if ("serviceWorker" in navigator) {
+            tareas.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (r) { return r.unregister(); }));
+            }));
+          }
+          return Promise.all(tareas);
+        })
+        .then(recargar, recargarDesdeCache);
+    });
+  }
+
 
   // Pestañas: solo se muestra el apartado activo; hash #apartado funciona
   // sin que el navegador salte al ancla ni restaure un scroll anterior.

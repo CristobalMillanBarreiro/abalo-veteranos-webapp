@@ -16,7 +16,8 @@
 (function () {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.__ABALO_TAB_INICIAL = (location.hash || "").replace("#", "");
-  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  var busqueda = location.search.replace(/([?&])r=\d+&?/, "$1").replace(/[?&]$/, "");
+  if (location.hash || busqueda !== location.search) history.replaceState(null, "", location.pathname + busqueda);
   window.scrollTo(0, 0);
 })();
 </script>
@@ -34,7 +35,10 @@
       <span>@veteranos_abalo</span>
     </a>
   </div>
-  <button id="cerrar-app" class="close-app" type="button" aria-label="Cerrar la app" title="Cerrar">✕</button>
+  <div class="hero-actions">
+    <button id="cerrar-app" class="close-app" type="button" aria-label="Cerrar la app" title="Cerrar">✕</button>
+    <button id="recargar-app" class="reload-app" type="button" aria-label="Recargar la app" title="Recargar">↻</button>
+  </div>
 </header>
 <div id="ayuda-cerrar" class="close-help" hidden>
   <p><strong>Para salir:</strong> desliza desde abajo hacia arriba (o pulsa el botón de inicio) y, si quieres cerrarla del todo, desliza la tarjeta de la app hacia arriba.</p>

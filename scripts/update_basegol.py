@@ -219,10 +219,7 @@ def main():
                 "siguiente partido.")
         # Calendario/plantilla/comparador se conservan; quedan marcados
         # como pendientes hasta revisar el acta de la jornada nueva.
-        data["notaCalendario"] = (
-            f"Calendario con resultados hasta la J{registrados}; la J{jugados} "
-            "está pendiente de registrar. Fechas futuras según BaseGol; "
-            "vuelta pendiente de confirmación oficial.")
+        data.pop("notaCalendario", None)
         if data.get("proximoPartido", {}).get("jornada", 0) <= jugados:
             data["proximoPartido"]["resumen"] = (
                 f"La J{data['proximoPartido']['jornada']} ya se jugó; el "

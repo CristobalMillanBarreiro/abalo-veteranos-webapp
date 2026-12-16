@@ -183,13 +183,18 @@ def main():
             merged.setdefault(name, g)
         data["goleadores"] = sorted(merged.values(), key=lambda g: -g["goles"])
 
-    # Hora del próximo partido: solo si BaseGol ya la publicó para la
-    # misma jornada que consta en la app. Sin hora, no se toca nada.
+    # Hora del próximo partido: solo se escribe si BaseGol ya la publicó
+    # para la misma jornada que consta en la app. Si BaseGol aún no trae
+    # hora ("—"), NO se toca la hora ya registrada (p. ej. la confirmada
+    # en la app de la RFGF): ni se borra ni se pone "sin publicar".
     proximo = parsed.get("proximo") or {}
     if (proximo.get("hora")
             and data.get("proximoPartido", {}).get("jornada") == proximo.get("jornada")):
         data["proximoPartido"]["hora"] = proximo["hora"]
         data["proximoPartido"]["horaTexto"] = proximo["hora"]
+        for partido in data.get("calendario", []):
+            if partido.get("jornada") == proximo.get("jornada"):
+                partido["hora"] = proximo["hora"]
 
     # Si ya se jugó una jornada nueva, las secciones revisadas acta a acta
     # (asistencia, tarjetas, sanciones, récord) quedan hasta la jornada

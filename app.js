@@ -427,6 +427,44 @@
     el("cerrar-ayuda").addEventListener("click", function () { ayudaCerrar.hidden = true; });
   }
 
+
+  // Pestañas: solo se muestra el apartado activo; hash #apartado funciona.
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+  function activarTab(id, enfocar) {
+    var existe = tabs.some(function (t) { return t.getAttribute("data-tab") === id; });
+    if (!existe) id = "partido";
+    tabs.forEach(function (t) {
+      var activo = t.getAttribute("data-tab") === id;
+      t.setAttribute("aria-selected", String(activo));
+      t.tabIndex = activo ? 0 : -1;
+      var panel = el(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !activo;
+      if (activo) {
+        t.scrollIntoView({ block: "nearest", inline: "center" });
+        if (enfocar) t.focus();
+      }
+    });
+    if (location.hash !== "#" + id) {
+      history.replaceState(null, "", "#" + id);
+    }
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { activarTab(t.getAttribute("data-tab"), false); });
+    t.addEventListener("keydown", function (e) {
+      var j = null;
+      if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") j = 0;
+      if (e.key === "End") j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); activarTab(tabs[j].getAttribute("data-tab"), true); }
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    activarTab(location.hash.replace("#", ""), false);
+  });
+  activarTab(location.hash.replace("#", "") || "partido", false);
+
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
     navigator.serviceWorker.register("sw.js").catch(function () {});
   }

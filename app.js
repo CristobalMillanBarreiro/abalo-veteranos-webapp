@@ -35,6 +35,108 @@
     '<div class="tiempo-box" aria-label="Tiempo previsto a la hora del partido"><span class="tiempo-hora" id="tiempo-hora">…</span></div>' +
     "</div><p>" + esc(p.resumen) + "</p>";
 
+  // Último partido, forma reciente y aviso de apercibidos: todo se deriva
+  // del calendario jugado y de las tarjetas/sanciones, para que al
+  // registrar una jornada nueva se actualice sin tocar este código.
+  function normalizarNombre(x) {
+    return String(x || "").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function escudoEquipo(nombre) {
+    var n = normalizarNombre(nombre);
+    var filas = D.clasificacionCompleta || D.clasificacion || [];
+    for (var i = 0; i < filas.length; i++) {
+      var e = normalizarNombre(filas[i].equipo);
+      if (e === n || e.indexOf(n) === 0 || n.indexOf(e) === 0) return filas[i].escudo || null;
+    }
+    return null;
+  }
+  function equipoMini(nombre) {
+    var escudo = escudoEquipo(nombre);
+    var img = escudo
+      ? '<img class="team-crest ultimo-crest" src="' + esc(escudo) + '" alt="Escudo de ' +
+        esc(nombre) + '" loading="lazy">'
+      : '<span class="team-crest team-crest-fallback ultimo-crest" aria-hidden="true">' +
+        esc(iniciales(nombre)) + "</span>";
+    return '<span class="ultimo-team">' + img + "<span>" + esc(nombre) + "</span></span>";
+  }
+  var jugados = (D.calendario || []).filter(function (m) { return m.jugado; })
+    .slice().sort(function (a, b) { return a.jornada - b.jornada; });
+  var ultimo = jugados[jugados.length - 1];
+  if (ultimo) {
+    el("ultimo-partido").innerHTML =
+      '<div class="ultimo-card"><p class="ultimo-score">' + equipoMini(ultimo.local) +
+      '<strong>' + ultimo.golesLocal + "-" + ultimo.golesVisitante + "</strong>" +
+      equipoMini(ultimo.visitante) + "</p>" +
+      '<p class="note">J' + ultimo.jornada + (ultimo.fecha ? " · " + esc(ultimo.fecha) : "") +
+      (ultimo.campo ? " · " + esc(ultimo.campo) : "") + "</p>" +
+      (ultimo.goleadores ? "<p>⚽ " + esc(ultimo.goleadores) + "</p>" : "") +
+      (ultimo.tarjetas ? "<p>🟨🟥 " + esc(ultimo.tarjetas) + "</p>" : "") +
+      (!ultimo.goleadores && !ultimo.tarjetas
+        ? '<p class="note">Detalle del acta pendiente de registrar.</p>' : "") +
+      "</div>";
+  }
+  var ultimos5Forma = jugados.slice(-5);
+  el("forma-reciente").innerHTML =
+    '<div class="forma-chips" role="group" aria-label="Últimos 5 partidos">' +
+    ultimos5Forma.map(function (m) {
+      var esLocal = m.local === "Abalo Veteranos";
+      var gf = esLocal ? m.golesLocal : m.golesVisitante;
+      var gc = esLocal ? m.golesVisitante : m.golesLocal;
+      var res = gf > gc ? "G" : (gf < gc ? "P" : "E");
+      var rival = esLocal ? m.visitante : m.local;
+      var texto = "J" + m.jornada + " · " + m.local + " " + m.golesLocal + "-" +
+        m.golesVisitante + " " + m.visitante;
+      return '<button type="button" class="forma-chip forma-' + res.toLowerCase() +
+        '" title="' + esc(texto) + '" aria-label="' + esc(texto) +
+        '" data-detalle="' + esc(texto) + '">' + res +
+        '<small>J' + m.jornada + "</small></button>";
+    }).join("") + "</div>" +
+    '<p class="note" id="forma-detalle">Pincha una letra para ver el rival y el resultado.</p>';
+  document.querySelectorAll(".forma-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelectorAll(".forma-chip").forEach(function (c) {
+        c.classList.toggle("forma-activa", c === chip);
+      });
+      el("forma-detalle").textContent = chip.getAttribute("data-detalle");
+    });
+  });
+  var apercibidosProximo = (D.tarjetas || []).filter(function (t) { return t.ciclo === 4; });
+  var sancionadosCiclo = (D.tarjetas || []).filter(function (t) { return t.ciclo >= 5; });
+  var sancionadosFormales = (D.sanciones || []).filter(function (s) {
+    if (!s.jugador || s.jugador === "—") return false;
+    if (s.sancionadoProximo || s.proximoPartido) return true;
+    var d = String(s.descripcion || "").toLowerCase();
+    return /suspensi|sancionad/.test(d) && !/cumplid/.test(d) &&
+      (d.indexOf("j" + p.jornada) >= 0 || d.indexOf("próximo") >= 0 ||
+       d.indexOf("proximo") >= 0 || d.indexOf("siguiente") >= 0);
+  });
+  var sancionadosProximo = sancionadosCiclo.map(function (t) { return t.jugador; })
+    .concat(sancionadosFormales.map(function (s) { return s.jugador; }))
+    .filter(function (n, i, a) { return a.indexOf(n) === i; });
+  if (sancionadosProximo.length || apercibidosProximo.length) {
+    el("aviso-apercibidos").innerHTML = '<div class="aviso-destacado" role="alert">' +
+      "<strong>⚠️ Aviso para la J" + p.jornada + ":</strong>" +
+      (sancionadosProximo.length
+        ? "<p>🚫 Sancionado(s): " + sancionadosProximo.map(esc).join(", ") + "</p>" : "") +
+      (apercibidosProximo.length
+        ? "<p>🟨 Apercibido(s), a una amarilla de sanción: " +
+          apercibidosProximo.map(function (t) {
+            return esc(t.jugador) + " (" + t.ciclo + "/5)";
+          }).join(", ") + "</p>" : "") +
+      "</div>";
+  } else {
+    var masCercano = (D.tarjetas || []).slice()
+      .sort(function (a, b) { return b.ciclo - a.ciclo; })[0];
+    el("aviso-apercibidos").innerHTML = '<p class="aviso-discreto">✅ Sin sancionados ni ' +
+      "apercibidos para la J" + p.jornada + "." +
+      (masCercano && masCercano.ciclo > 0
+        ? " El más cercano al ciclo es " + esc(masCercano.jugador) +
+          " (" + masCercano.ciclo + "/5)."
+        : "") + "</p>";
+  }
+
   // Tiempo con Open-Meteo (sin clave). Si falla, queda el aviso.
   var codes = {0:"despejado",1:"mayormente despejado",2:"parcialmente nublado",3:"nublado",45:"niebla",48:"niebla",51:"llovizna ligera",53:"llovizna",55:"llovizna intensa",56:"llovizna helada",57:"llovizna helada intensa",61:"lluvia ligera",63:"lluvia",65:"lluvia intensa",66:"lluvia helada",67:"lluvia helada intensa",71:"nieve ligera",73:"nieve",75:"nieve intensa",77:"granos de nieve",80:"chubascos ligeros",81:"chubascos",82:"chubascos fuertes",85:"chubascos de nieve",86:"chubascos de nieve fuertes",95:"tormenta",96:"tormenta con granizo",99:"tormenta con granizo fuerte"};
   var url = "https://api.open-meteo.com/v1/forecast?latitude=" + p.lat + "&longitude=" + p.lon +

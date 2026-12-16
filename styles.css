@@ -160,3 +160,34 @@ tr.lider-goleador{background:#fff8e1}
   .record-team{gap:5px}
   .record-crest{width:25px;height:25px;flex-basis:25px}
 }
+
+/* Último partido, forma reciente y aviso de apercibidos (pestaña Partido) */
+.ultimo-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ultimo-card p{margin:6px 0}
+.ultimo-score{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:1.15rem;font-weight:700;line-height:1.3}
+.ultimo-score strong{font-size:1.5rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ultimo-team{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.ultimo-crest{width:34px;height:34px;flex:0 0 34px;border-radius:8px}
+.forma-chips{display:flex;gap:8px;flex-wrap:wrap}
+.forma-chip{appearance:none;border:2px solid transparent;border-radius:12px;width:52px;height:52px;padding:2px 0;font:inherit;font-weight:800;font-size:1.15rem;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.forma-chip small{font-size:.68rem;font-weight:650;opacity:.92}
+.forma-g{background:#137333}.forma-e{background:#8a6d00}.forma-p{background:#b3261e}
+.forma-chip:active{transform:scale(.96)}
+.forma-chip.forma-activa{border-color:var(--ink)}
+.forma-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#forma-detalle{margin:8px 0 0}
+.aviso-discreto{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:#e6f4ea;color:#0d652d;font-size:.94rem}
+.aviso-destacado{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#fce8e6;border:2px solid var(--warn);color:#7a1a14}
+.aviso-destacado p{margin:6px 0 0;font-weight:650}
+@media (prefers-color-scheme:dark){
+  .ultimo-card{background:#26262b}
+  .aviso-discreto{background:#12351f;color:#a7e8bd}
+  .aviso-destacado{background:#3d1713;color:#ffb4ab}
+  .forma-chip.forma-activa{border-color:#f2f2f4}
+}
+@media (max-width:430px){
+  .ultimo-score{font-size:1.02rem}
+  .ultimo-score strong{font-size:1.3rem}
+  .ultimo-crest{width:28px;height:28px;flex-basis:28px}
+  .forma-chip{width:48px;height:48px}
+}

@@ -7,6 +7,15 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // Las tarjetas ya traen su icono en los datos (🟨 … · 🟥 …):
+  // una línea por tipo, sin anteponer iconos genéricos.
+  function lineasTarjetas(texto) {
+    if (!texto) return "";
+    return String(texto).split("·").map(function (parte) {
+      parte = parte.trim();
+      return parte ? "<p>" + esc(parte) + "</p>" : "";
+    }).join("");
+  }
   function table(headers, rows) {
     var h = "<table><thead><tr>" + headers.map(function (x) {
       return '<th class="' + (x.num ? "num" : x.center ? "center" : "") + '">' + esc(x.t) + "</th>";
@@ -72,7 +81,7 @@
       '<p class="note">J' + ultimo.jornada + (ultimo.fecha ? " · " + esc(ultimo.fecha) : "") +
       (ultimo.campo ? " · " + esc(ultimo.campo) : "") + "</p>" +
       (ultimo.goleadores ? "<p>⚽ " + esc(ultimo.goleadores) + "</p>" : "") +
-      (ultimo.tarjetas ? "<p>🟨🟥 " + esc(ultimo.tarjetas) + "</p>" : "") +
+      lineasTarjetas(ultimo.tarjetas) +
       (!ultimo.goleadores && !ultimo.tarjetas
         ? '<p class="note">Detalle del acta pendiente de registrar.</p>' : "") +
       "</div>";
@@ -460,7 +469,7 @@
     if(jugado){
       detalle="<p><strong>Marcador:</strong> "+esc(m.local)+" "+marcador+" "+esc(m.visitante)+"</p>"+
         (m.goleadores?"<p>⚽ "+esc(m.goleadores)+"</p>":"")+
-        (m.tarjetas?"<p>🟨🟥 "+esc(m.tarjetas)+"</p>":"")+
+        lineasTarjetas(m.tarjetas)+
         (!m.goleadores&&!m.tarjetas?"<p class='note'>Detalle del acta pendiente de registrar.</p>":"");
     } else {
       var esLocal=m.local==="Abalo Veteranos";

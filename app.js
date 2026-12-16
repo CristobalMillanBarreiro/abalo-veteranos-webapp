@@ -364,13 +364,13 @@
   });
   el("lista-plantilla").innerHTML=plantilla.map(function(j, idxPlantilla){
     var estado=j.ciclo>=4?"Apercibido":(j.ciclo===3?"A 2 del ciclo":"Sin riesgo");
-    var pctAsistencia=total?Math.round((j.pj/total)*100):0;
+    var totalPartidos=D.partidosEquipo||12; var pctAsistencia=totalPartidos?Math.round((j.pj/totalPartidos)*100):0;
     return '<div class="cal-item' + (idxPlantilla >= 5 ? " fila-extra" : "") + '"' +
       (idxPlantilla >= 5 ? " hidden" : "") +
       '><button type="button" class="cal-head" aria-expanded="false">'+
-      '<span class="cal-teams"><strong>'+esc(j.jugador)+'</strong><small>Asistencia '+j.pj+'/'+total+' · '+pctAsistencia+'% · '+j.goles+' goles · '+j.amarillas+'🟨 '+j.rojas+'🟥</small></span><span aria-hidden="true">▾</span></button>'+
+      '<span class="cal-teams"><strong>'+esc(j.jugador)+'</strong><small>Asistencia '+j.pj+'/'+totalPartidos+' · '+pctAsistencia+'% · '+j.goles+' goles · '+j.amarillas+'🟨 '+j.rojas+'🟥</small></span><span aria-hidden="true">▾</span></button>'+
       '<div class="cal-detail" hidden><div class="player-grid">'+
-      '<div><strong>'+j.pj+'/'+total+'</strong><span>Asistencia · '+pctAsistencia+'%</span></div><div><strong>'+(j.titular==null?"—":j.titular)+'</strong><span>Titular</span></div>'+
+      '<div><strong>'+j.pj+'/'+totalPartidos+'</strong><span>Asistencia · '+pctAsistencia+'%</span></div><div><strong>'+(j.titular==null?"—":j.titular)+'</strong><span>Titular</span></div>'+
       '<div><strong>'+j.goles+'</strong><span>Goles</span></div><div><strong>'+j.penaltis+'</strong><span>Penaltis</span></div>'+
       '<div><strong>'+j.amarillas+'</strong><span>Amarillas</span></div><div><strong>'+j.rojas+'</strong><span>Rojas</span></div>'+
       '<div><strong>'+j.ciclo+'/5</strong><span>Ciclo</span></div><div><strong>'+estado+'</strong><span>Estado</span></div></div>'+

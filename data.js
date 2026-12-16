@@ -1,6 +1,6 @@
 // Generado desde data.json por scripts/update_basegol.py. Edita data.json.
 window.ABALO_DATA = {
-  "actualizado": "2026-12-15",
+  "actualizado": "2026-12-16",
   "temporada": "2026-2027",
   "competicion": "Veteranos - Segunda Galicia · Grupo 1 Pontevedra",
   "equipo": {
@@ -19,8 +19,8 @@ window.ABALO_DATA = {
     "jornada": 13,
     "fecha": "2026-12-19",
     "fechaTexto": "Sábado, 19 de diciembre de 2026",
-    "hora": null,
-    "horaTexto": "Hora aún sin publicar",
+    "hora": "16:30",
+    "horaTexto": "16:30",
     "local": "Abalo Veteranos",
     "visitante": "Vilanova F.C.",
     "campo": "As Lombas (Catoira)",
@@ -808,6 +808,7 @@ window.ABALO_DATA = {
     {
       "jornada": 13,
       "fecha": "19-12-2026",
+      "hora": "16:30",
       "local": "Abalo Veteranos",
       "visitante": "Vilanova F.C.",
       "campo": "As Lombas (Catoira)",

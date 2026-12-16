@@ -439,7 +439,7 @@
   function fechaCorta(m){ return m.fecha ? m.fecha : "Fecha por confirmar"; }
   el("proximos3").innerHTML = cal.filter(function(m){return !m.jugado;}).slice(0,3).map(function(m){
     return '<div class="mini-match"><strong>J'+m.jornada+'</strong><span>'+esc(m.local)+' vs '+esc(m.visitante)+
-      '</span><small>'+esc(fechaCorta(m))+(m.campo?' · '+esc(m.campo):'')+'</small></div>';
+      '</span><small>'+esc(fechaCorta(m))+(m.hora?' · '+esc(m.hora):'')+(m.campo?' · '+esc(m.campo):'')+'</small></div>';
   }).join("");
   if (D.comparador) {
     var c=D.comparador, A=c.abalo, V=c.vilanova;
@@ -481,7 +481,7 @@
     return '<div class="cal-item' + (extraCal ? " fila-extra" : "") + '"' + (extraCal ? " hidden" : "") +
       '><button type="button" class="cal-head" aria-expanded="false">'+
       '<span class="cal-j">J'+m.jornada+'</span><span class="cal-teams">'+esc(m.local)+' <strong>'+marcador+'</strong> '+esc(m.visitante)+
-      '<small>'+esc(fechaCorta(m))+(m.campo?' · '+esc(m.campo):'')+'</small></span><span aria-hidden="true">▾</span></button>'+
+      '<small>'+esc(fechaCorta(m))+(m.hora?' · '+esc(m.hora):'')+(m.campo?' · '+esc(m.campo):'')+'</small></span><span aria-hidden="true">▾</span></button>'+
       '<div class="cal-detail" hidden>'+detalle+(hist?'<p class="note">🔁 '+esc(hist)+'</p>':'')+'</div></div>';
   }).join("") +
     (cal.length > 5

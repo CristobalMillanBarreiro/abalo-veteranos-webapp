@@ -36,7 +36,7 @@
     "</div><p>" + esc(p.resumen) + "</p>";
 
   // Tiempo con Open-Meteo (sin clave). Si falla, queda el aviso.
-  var codes = {0:"despejado",1:"mayormente despejado",2:"parcialmente nublado",3:"nublado",45:"niebla",48:"niebla",51:"llovizna ligera",53:"llovizna",55:"llovizna intensa",61:"lluvia ligera",63:"lluvia",65:"lluvia intensa",80:"chubascos ligeros",81:"chubascos",82:"chubascos fuertes",95:"tormenta"};
+  var codes = {0:"despejado",1:"mayormente despejado",2:"parcialmente nublado",3:"nublado",45:"niebla",48:"niebla",51:"llovizna ligera",53:"llovizna",55:"llovizna intensa",56:"llovizna helada",57:"llovizna helada intensa",61:"lluvia ligera",63:"lluvia",65:"lluvia intensa",66:"lluvia helada",67:"lluvia helada intensa",71:"nieve ligera",73:"nieve",75:"nieve intensa",77:"granos de nieve",80:"chubascos ligeros",81:"chubascos",82:"chubascos fuertes",85:"chubascos de nieve",86:"chubascos de nieve fuertes",95:"tormenta",96:"tormenta con granizo",99:"tormenta con granizo fuerte"};
   var url = "https://api.open-meteo.com/v1/forecast?latitude=" + p.lat + "&longitude=" + p.lon +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max" +
     "&hourly=temperature_2m,weather_code,precipitation_probability" +
@@ -50,22 +50,40 @@
       "probabilidad de lluvia " + d.precipitation_probability_max[0] + " % (" +
       d.precipitation_sum[0] + " mm), viento máx. " + Math.round(d.wind_speed_10m_max[0]) + " km/h. " +
       '<span class="note">Fuente: Open-Meteo, se actualiza al abrir la página.</span>';
-    // Caja breve: hora del partido si consta; si no, franja 17-20 h.
-    var iconos = {0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️"};
-    var h = j.hourly, idx = [];
-    if (h && h.time) {
-      var horaNum = p.hora ? parseInt(String(p.hora).split(":")[0], 10) : null;
-      h.time.forEach(function (t, i) {
-        var hh = parseInt(t.slice(11, 13), 10);
-        if (horaNum != null ? hh === horaNum : (hh >= 17 && hh <= 20)) idx.push(i);
-      });
+    // Caja breve: símbolo del día del partido. Si consta la hora, código y
+    // temperatura horarios de esa hora exacta; si no, código diario del día
+    // del partido y temperatura de mediodía (representativa del día).
+    var iconos = {0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌦️",56:"🌧️",57:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",66:"🌧️",67:"🌧️",71:"🌨️",73:"🌨️",75:"🌨️",77:"🌨️",80:"🌦️",81:"🌦️",82:"🌦️",85:"🌨️",86:"🌨️",95:"⛈️",96:"⛈️",99:"⛈️"};
+    var h = j.hourly;
+    function indiceHora(hh) {
+      if (!h || !h.time) return -1;
+      var buscada = p.fecha + "T" + (hh < 10 ? "0" : "") + hh + ":00";
+      return h.time.indexOf(buscada);
     }
-    if (idx.length) {
-      var temps = idx.map(function (i) { return h.temperature_2m[i]; });
-      var cod = h.weather_code[idx[Math.floor(idx.length / 2)]];
-      var tempMedia = temps.reduce(function (a, b) { return a + b; }, 0) / temps.length;
-      el("tiempo-hora").textContent = (iconos[cod] || "🌦️") + " " + Math.round(tempMedia) + "°";
-    } else { el("tiempo-hora").textContent = "🌦️ —"; }
+    var cod = null, temp = null, descripcion = "";
+    var mHora = p.hora ? String(p.hora).match(/^(\d{1,2}):(\d{2})/) : null;
+    if (mHora) {
+      var iHora = indiceHora(parseInt(mHora[1], 10));
+      if (iHora >= 0 && h.weather_code && h.temperature_2m) {
+        cod = h.weather_code[iHora];
+        temp = h.temperature_2m[iHora];
+        descripcion = "Tiempo previsto a la hora del partido (" + p.hora + "): " +
+          (codes[cod] || "variable") + ", " + Math.round(temp) + "°C";
+      }
+    }
+    if (cod == null) {
+      cod = d.weather_code[0];
+      var iMediodia = indiceHora(12);
+      temp = (iMediodia >= 0 && h.temperature_2m)
+        ? h.temperature_2m[iMediodia]
+        : (d.temperature_2m_min[0] + d.temperature_2m_max[0]) / 2;
+      descripcion = "Tiempo previsto el día del partido: " +
+        (codes[cod] || "variable") + ", " + Math.round(temp) + "°C";
+    }
+    var cajaTiempo = el("tiempo-hora");
+    cajaTiempo.textContent = (iconos[cod] || "🌦️") + " " + Math.round(temp) + "°";
+    cajaTiempo.setAttribute("aria-label", descripcion);
+    cajaTiempo.title = descripcion;
   }).catch(function () {
     var th = el("tiempo-hora"); if (th) th.textContent = "🌦️ —";
     el("tiempo").innerHTML = "<strong>🌦 Tiempo:</strong> predicción no disponible ahora mismo para el " +
@@ -428,8 +446,16 @@
   }
 
 
-  // Pestañas: solo se muestra el apartado activo; hash #apartado funciona.
+  // Pestañas: solo se muestra el apartado activo; hash #apartado funciona
+  // sin que el navegador salte al ancla ni restaure un scroll anterior.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  var tabsNav = document.querySelector(".tabs");
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+  function irArriba() {
+    window.scrollTo(0, 0);
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }
   function activarTab(id, enfocar) {
     var existe = tabs.some(function (t) { return t.getAttribute("data-tab") === id; });
     if (!existe) id = "partido";
@@ -440,17 +466,26 @@
       var panel = el(t.getAttribute("aria-controls"));
       if (panel) panel.hidden = !activo;
       if (activo) {
-        t.scrollIntoView({ block: "nearest", inline: "center" });
-        if (enfocar) t.focus();
+        // Solo desplazamiento horizontal de la barra de pestañas; nunca
+        // scrollIntoView, que movía toda la página hacia abajo.
+        if (tabsNav) {
+          tabsNav.scrollLeft = Math.max(0,
+            t.offsetLeft - (tabsNav.clientWidth - t.offsetWidth) / 2);
+        }
+        if (enfocar) t.focus({ preventScroll: true });
       }
     });
     if (location.hash !== "#" + id) {
       history.replaceState(null, "", "#" + id);
     }
-    window.scrollTo(0, 0);
+    irArriba();
+    if (window.requestAnimationFrame) window.requestAnimationFrame(irArriba);
   }
   tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { activarTab(t.getAttribute("data-tab"), false); });
+    t.addEventListener("click", function (e) {
+      e.preventDefault();
+      activarTab(t.getAttribute("data-tab"), false);
+    });
     t.addEventListener("keydown", function (e) {
       var j = null;
       if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
@@ -463,7 +498,11 @@
   window.addEventListener("hashchange", function () {
     activarTab(location.hash.replace("#", ""), false);
   });
-  activarTab(location.hash.replace("#", "") || "partido", false);
+  // La pestaña inicial puede venir del script temprano de index.html, que
+  // limpia el hash antes de pintar para que no haya salto al ancla.
+  activarTab(window.__ABALO_TAB_INICIAL || location.hash.replace("#", "") || "partido", false);
+  window.addEventListener("load", irArriba);
+  window.addEventListener("pageshow", irArriba);
 
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
     navigator.serviceWorker.register("sw.js").catch(function () {});

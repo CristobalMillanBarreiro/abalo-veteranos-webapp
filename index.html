@@ -10,6 +10,16 @@
 <link rel="icon" href="icons/escudo.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* Evita que el navegador restaure el scroll o salte al ancla #apartado:
+   guardamos la pestaña pedida y limpiamos el hash antes de pintar el body. */
+(function () {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.__ABALO_TAB_INICIAL = (location.hash || "").replace("#", "");
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
+})();
+</script>
 </head>
 <body>
 <div class="topbar">

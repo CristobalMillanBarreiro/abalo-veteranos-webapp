@@ -1,36 +1,48 @@
 {
-  "actualizado": "2026-12-16",
+  "actualizado": "2026-12-19",
   "temporada": "2026-2027",
   "competicion": "Veteranos - Segunda Galicia · Grupo 1 Pontevedra",
   "equipo": {
     "nombre": "Abalo Veteranos",
     "posicion": 3,
     "puntos": 28,
-    "jugados": 12,
+    "jugados": 13,
     "ganados": 9,
     "empatados": 1,
-    "perdidos": 2,
-    "golesFavor": 36,
-    "golesContra": 20,
-    "racha": "4 victorias seguidas · 7 partidos sin perder"
+    "perdidos": 3,
+    "golesFavor": 37,
+    "golesContra": 24,
+    "racha": "Derrota en la J13 · forma G-G-G-G-P"
   },
   "proximoPartido": {
-    "jornada": 13,
-    "fecha": "2026-12-19",
-    "fechaTexto": "Sábado, 19 de diciembre de 2026",
-    "hora": "16:30",
-    "horaTexto": "16:30",
-    "local": "Abalo Veteranos",
-    "visitante": "Vilanova F.C.",
-    "campo": "As Lombas (Catoira)",
-    "equipacion": "Principal (roja/negra)",
-    "resumen": "Duelo directo en la parte alta: Abalo y Vilanova llegan empatados a 28 puntos; Vilanova es 2º por diferencia de goles (+38 frente a +16) y O Revel lidera con 31. Ganando, Abalo suma 31 y supera a Vilanova; el puesto final dependerá del resultado de O Revel.",
-    "lat": 42.6667,
-    "lon": -8.7167
+    "jornada": 14,
+    "fecha": "2027-01-09",
+    "fechaTexto": "Sábado, 9 de enero de 2027",
+    "hora": null,
+    "horaTexto": "Hora aún sin publicar",
+    "local": "Armenteira Veteranos",
+    "visitante": "Abalo Veteranos",
+    "campo": "M. De Zacande (Meis)",
+    "equipacion": "Pendiente de confirmar",
+    "resumen": "Abalo visita a Armenteira tras el parón, tercero con 28 puntos. Armenteira llegaba a la J13 duodécimo con 12 puntos (clasificación provisional, jornada incompleta). Hora y equipación pendientes de confirmar.",
+    "lat": 42.5167,
+    "lon": -8.7,
+    "localidadTiempo": "Meis"
   },
   "clasificacion": [
     {
       "pos": 1,
+      "equipo": "Vilanova F.C.",
+      "pj": 13,
+      "dg": "+41",
+      "pts": 31,
+      "escudo": "icons/equipos/vilanova-fc.png",
+      "g": 10,
+      "e": 1,
+      "p": 2
+    },
+    {
+      "pos": 2,
       "equipo": "O Revel",
       "pj": 12,
       "dg": "+28",
@@ -41,27 +53,16 @@
       "p": 1
     },
     {
-      "pos": 2,
-      "equipo": "Vilanova F.C.",
-      "pj": 12,
-      "dg": "+38",
-      "pts": 28,
-      "escudo": "icons/equipos/vilanova-fc.png",
-      "g": 9,
-      "e": 1,
-      "p": 2
-    },
-    {
       "pos": 3,
       "equipo": "Abalo Veteranos",
-      "pj": 12,
-      "dg": "+16",
+      "pj": 13,
+      "dg": "+13",
       "pts": 28,
       "propio": true,
       "escudo": "icons/equipos/abalo-veteranos.png",
       "g": 9,
       "e": 1,
-      "p": 2
+      "p": 3
     },
     {
       "pos": 4,
@@ -89,6 +90,17 @@
   "clasificacionCompleta": [
     {
       "pos": 1,
+      "equipo": "Vilanova F.C.",
+      "pts": 31,
+      "pj": 13,
+      "g": 10,
+      "e": 1,
+      "p": 2,
+      "dg": "+41",
+      "escudo": "icons/equipos/vilanova-fc.png"
+    },
+    {
+      "pos": 2,
       "equipo": "O Revel",
       "pts": 31,
       "pj": 12,
@@ -99,25 +111,14 @@
       "escudo": "icons/equipos/o-revel.png"
     },
     {
-      "pos": 2,
-      "equipo": "Vilanova F.C.",
-      "pts": 28,
-      "pj": 12,
-      "g": 9,
-      "e": 1,
-      "p": 2,
-      "dg": "+38",
-      "escudo": "icons/equipos/vilanova-fc.png"
-    },
-    {
       "pos": 3,
       "equipo": "Abalo Veteranos",
       "pts": 28,
-      "pj": 12,
+      "pj": 13,
       "g": 9,
       "e": 1,
-      "p": 2,
-      "dg": "+16",
+      "p": 3,
+      "dg": "+13",
       "escudo": "icons/equipos/abalo-veteranos.png",
       "propio": true
     },
@@ -259,7 +260,7 @@
       "jugador": "Carlos Loureiro Lopez",
       "goles": 8,
       "penaltis": 4,
-      "pj": 11
+      "pj": 12
     },
     {
       "jugador": "Norberto Fabian Gabriel Medina",
@@ -269,27 +270,21 @@
     },
     {
       "jugador": "Ruben Fernandez Campaña",
-      "goles": 4,
+      "goles": 5,
       "penaltis": 0,
-      "pj": 9
+      "pj": 10
     },
     {
       "jugador": "Jesus Riveiro Castiñeiras",
       "goles": 4,
       "penaltis": 0,
-      "pj": 10
+      "pj": 11
     },
     {
       "jugador": "Alvaro Bouzas Castaño",
       "goles": 3,
       "penaltis": 0,
-      "pj": 10
-    },
-    {
-      "jugador": "Pablo Cudillero Conde",
-      "goles": 2,
-      "penaltis": 1,
-      "pj": 8
+      "pj": 11
     },
     {
       "jugador": "Brais Almestre Rey",
@@ -298,26 +293,8 @@
       "pj": 10
     },
     {
-      "jugador": "Vicente Lago Gey",
-      "goles": 1,
-      "penaltis": 0,
-      "pj": 12
-    },
-    {
-      "jugador": "Marcos Abalo Garcia",
-      "goles": 1,
-      "penaltis": 0,
-      "pj": 11
-    },
-    {
-      "jugador": "Mario Pereira Loureiro",
-      "goles": 1,
-      "penaltis": 0,
-      "pj": 10
-    },
-    {
-      "jugador": "Ivan Loureiro Conde",
-      "goles": 1,
+      "jugador": "Pablo Cudillero Conde",
+      "goles": 2,
       "penaltis": 1,
       "pj": 9
     },
@@ -326,9 +303,33 @@
       "goles": 1,
       "penaltis": 0,
       "pj": 6
+    },
+    {
+      "jugador": "Ivan Loureiro Conde",
+      "goles": 1,
+      "penaltis": 1,
+      "pj": 10
+    },
+    {
+      "jugador": "Marcos Abalo Garcia",
+      "goles": 1,
+      "penaltis": 0,
+      "pj": 12
+    },
+    {
+      "jugador": "Mario Pereira Loureiro",
+      "goles": 1,
+      "penaltis": 0,
+      "pj": 11
+    },
+    {
+      "jugador": "Vicente Lago Gey",
+      "goles": 1,
+      "penaltis": 0,
+      "pj": 13
     }
   ],
-  "notaGoleadores": "Tras la J12: 35 goles de jugadores de Abalo + 1 en propia puerta (J9) = 36. PJ = convocatorias en acta.",
+  "notaGoleadores": "Tras la J13: 36 goles de jugadores de Abalo + 1 en propia puerta (J9) = 37. PJ = convocatorias en acta.",
   "tarjetas": [
     {
       "jugador": "Jesus Riveiro Castiñeiras",
@@ -431,13 +432,13 @@
   "tarjetasTotal": {
     "amarillas": 25,
     "rojas": 2,
-    "hastaJornada": 12
+    "hastaJornada": 13
   },
   "sanciones": [
     {
       "jugador": "—",
       "estado": "confirmada",
-      "descripcion": "Para el partido contra Vilanova (J13) no consta ningún jugador sancionado por acumulación de amarillas ni ningún apercibido (nadie está a 4 amarillas del ciclo vigente). El más cercano es Norberto Medina, con 3."
+      "descripcion": "Para el partido contra Armenteira (J14) no consta ningún jugador sancionado por acumulación de amarillas ni ningún apercibido (nadie está a 4 amarillas del ciclo vigente; en la J13 no hubo tarjetas de Abalo). El más cercano es Norberto Medina, con 3."
     },
     {
       "jugador": "Jesus Riveiro Castiñeiras",
@@ -458,23 +459,38 @@
   "asistencia": [
     {
       "jugador": "Vicente Lago Gey",
+      "pj": 13,
+      "nota": "13 titular"
+    },
+    {
+      "jugador": "Gustavo Riveiro Hermo",
+      "pj": 12,
+      "nota": "Portero · 12 titular · 24 encajados · 1 portería a cero"
+    },
+    {
+      "jugador": "Marcos Abalo Garcia",
       "pj": 12,
       "nota": "12 titular"
     },
     {
       "jugador": "Carlos Loureiro Lopez",
-      "pj": 11,
+      "pj": 12,
       "nota": "11 titular"
     },
     {
-      "jugador": "Marcos Abalo Garcia",
-      "pj": 11,
-      "nota": "11 titular"
+      "jugador": "David Saavedra Conde",
+      "pj": 12,
+      "nota": "0 titular"
     },
     {
-      "jugador": "Gustavo Riveiro Hermo",
+      "jugador": "Alfonso Orvich Del Oro",
       "pj": 11,
-      "nota": "Portero · 11 titular · 20 encajados · 1 portería a cero"
+      "nota": "9 titular"
+    },
+    {
+      "jugador": "Alvaro Bouzas Castaño",
+      "pj": 11,
+      "nota": "9 titular"
     },
     {
       "jugador": "Norberto Fabian Gabriel Medina",
@@ -482,29 +498,24 @@
       "nota": "8 titular"
     },
     {
-      "jugador": "David Saavedra Conde",
+      "jugador": "Jesus Riveiro Castiñeiras",
       "pj": 11,
-      "nota": "0 titular"
-    },
-    {
-      "jugador": "Alfonso Orvich Del Oro",
-      "pj": 10,
-      "nota": "8 titular"
-    },
-    {
-      "jugador": "Alvaro Bouzas Castaño",
-      "pj": 10,
-      "nota": "8 titular"
+      "nota": "6 titular"
     },
     {
       "jugador": "Mario Pereira Loureiro",
+      "pj": 11,
+      "nota": "6 titular"
+    },
+    {
+      "jugador": "Ivan Loureiro Conde",
       "pj": 10,
       "nota": "6 titular"
     },
     {
-      "jugador": "Jesus Riveiro Castiñeiras",
+      "jugador": "Ruben Fernandez Campaña",
       "pj": 10,
-      "nota": "5 titular"
+      "nota": "6 titular"
     },
     {
       "jugador": "Brais Almestre Rey",
@@ -512,29 +523,24 @@
       "nota": "4 titular"
     },
     {
+      "jugador": "Agustin Pesado Gil",
+      "pj": 9,
+      "nota": "7 titular"
+    },
+    {
       "jugador": "Jose Manuel Torres Catoira",
       "pj": 9,
       "nota": "7 titular · 1 como portero (portería a cero) · resto de campo"
     },
     {
-      "jugador": "Ruben Fernandez Campaña",
-      "pj": 9,
-      "nota": "5 titular"
-    },
-    {
-      "jugador": "Ivan Loureiro Conde",
-      "pj": 9,
-      "nota": "5 titular"
-    },
-    {
-      "jugador": "Agustin Pesado Gil",
-      "pj": 8,
-      "nota": "6 titular"
-    },
-    {
       "jugador": "Pablo Cudillero Conde",
+      "pj": 9,
+      "nota": "7 titular · 2 suplente"
+    },
+    {
+      "jugador": "Christian Villamarin Ferreiros",
       "pj": 8,
-      "nota": "6 titular · 2 suplente"
+      "nota": "4 titular"
     },
     {
       "jugador": "Jose Alberto Bouzas Rodriguez",
@@ -542,12 +548,17 @@
       "nota": "4 titular"
     },
     {
-      "jugador": "Christian Villamarin Ferreiros",
+      "jugador": "Juan Manuel Abalo Garcia",
+      "pj": 8,
+      "nota": "0 titular"
+    },
+    {
+      "jugador": "Alejandro Vazquez Lobato",
       "pj": 7,
       "nota": "3 titular"
     },
     {
-      "jugador": "Juan Manuel Abalo Garcia",
+      "jugador": "Ivan Carreira Gonzalez",
       "pj": 7,
       "nota": "0 titular"
     },
@@ -557,18 +568,8 @@
       "nota": "4 titular"
     },
     {
-      "jugador": "Alejandro Vazquez Lobato",
-      "pj": 6,
-      "nota": "3 titular"
-    },
-    {
-      "jugador": "Ivan Carreira Gonzalez",
-      "pj": 6,
-      "nota": "0 titular"
-    },
-    {
       "jugador": "Javier Cesar Casal",
-      "pj": 5,
+      "pj": 6,
       "nota": "3 titular"
     },
     {
@@ -578,7 +579,7 @@
     },
     {
       "jugador": "Raul Diz Noya",
-      "pj": 4,
+      "pj": 5,
       "nota": "0 titular"
     },
     {
@@ -592,9 +593,15 @@
       "nota": "0 titular"
     }
   ],
-  "partidosEquipo": 12,
-  "notaAsistencia": "Convocatorias en acta J1-J12 (titular + suplente), % sobre 12 partidos. Las actas no registran sustituciones, así que no constan minutos reales.",
+  "partidosEquipo": 13,
+  "notaAsistencia": "Convocatorias en acta J1-J13 (titular + suplente), % sobre 13 partidos. Las actas no registran sustituciones, así que no constan minutos reales.",
   "resultados": [
+    {
+      "jornada": 13,
+      "fecha": "19-12-2026",
+      "partido": "Abalo Veteranos 1-4 Vilanova F.C.",
+      "detalle": "Gol: Rubén Fernández 20'. Sin tarjetas de Abalo."
+    },
     {
       "jornada": 12,
       "fecha": "12-12-2026",
@@ -658,7 +665,7 @@
     }
   ],
   "fuente": "https://www.basegol.com/galicia/equipo/abalo-veteranos/veteranos-segunda-galicia",
-  "notaClasificacion": "Dorrón suma 2 victorias pero figura con 3 puntos en la clasificación oficial.",
+  "notaClasificacion": "Clasificación provisional de la J13 (jornada incompleta): actualizados Vilanova, O Revel y Abalo; el resto queda como tras la J12 hasta cerrar la jornada. Dorrón suma 2 victorias pero figura con 3 puntos en la clasificación oficial.",
   "calendario": [
     {
       "jornada": 1,
@@ -811,7 +818,11 @@
       "local": "Abalo Veteranos",
       "visitante": "Vilanova F.C.",
       "campo": "As Lombas (Catoira)",
-      "jugado": false
+      "jugado": true,
+      "golesLocal": 1,
+      "golesVisitante": 4,
+      "goleadores": "Rubén Fernández 20'",
+      "tarjetas": "Sin tarjetas de Abalo en el acta"
     },
     {
       "jornada": 14,
@@ -968,18 +979,18 @@
   "plantilla": [
     {
       "jugador": "Vicente Lago Gey",
-      "pj": 12,
-      "titular": 12,
+      "pj": 13,
+      "titular": 13,
       "goles": 1,
       "penaltis": 0,
       "amarillas": 1,
       "rojas": 0,
       "ciclo": 1,
-      "nota": "12 titular"
+      "nota": "13 titular"
     },
     {
       "jugador": "Carlos Loureiro Lopez",
-      "pj": 11,
+      "pj": 12,
       "titular": 11,
       "goles": 8,
       "penaltis": 4,
@@ -990,25 +1001,25 @@
     },
     {
       "jugador": "Marcos Abalo Garcia",
-      "pj": 11,
-      "titular": 11,
+      "pj": 12,
+      "titular": 12,
       "goles": 1,
       "penaltis": 0,
       "amarillas": 2,
       "rojas": 0,
       "ciclo": 2,
-      "nota": "11 titular"
+      "nota": "12 titular"
     },
     {
       "jugador": "Gustavo Riveiro Hermo",
-      "pj": 11,
-      "titular": 11,
+      "pj": 12,
+      "titular": 12,
       "goles": 0,
       "penaltis": 0,
       "amarillas": 0,
       "rojas": 0,
       "ciclo": 0,
-      "nota": "Portero · 11 titular · 20 encajados · 1 portería a cero"
+      "nota": "Portero · 12 titular · 24 encajados · 1 portería a cero"
     },
     {
       "jugador": "Norberto Fabian Gabriel Medina",
@@ -1023,7 +1034,7 @@
     },
     {
       "jugador": "David Saavedra Conde",
-      "pj": 11,
+      "pj": 12,
       "titular": 0,
       "goles": 0,
       "penaltis": 0,
@@ -1034,29 +1045,29 @@
     },
     {
       "jugador": "Alfonso Orvich Del Oro",
-      "pj": 10,
-      "titular": 8,
+      "pj": 11,
+      "titular": 9,
       "goles": 0,
       "penaltis": 0,
       "amarillas": 1,
       "rojas": 0,
       "ciclo": 1,
-      "nota": "8 titular"
+      "nota": "9 titular"
     },
     {
       "jugador": "Alvaro Bouzas Castaño",
-      "pj": 10,
-      "titular": 8,
+      "pj": 11,
+      "titular": 9,
       "goles": 3,
       "penaltis": 0,
       "amarillas": 1,
       "rojas": 0,
       "ciclo": 1,
-      "nota": "8 titular"
+      "nota": "9 titular"
     },
     {
       "jugador": "Mario Pereira Loureiro",
-      "pj": 10,
+      "pj": 11,
       "titular": 6,
       "goles": 1,
       "penaltis": 0,
@@ -1067,14 +1078,14 @@
     },
     {
       "jugador": "Jesus Riveiro Castiñeiras",
-      "pj": 10,
-      "titular": 5,
+      "pj": 11,
+      "titular": 6,
       "goles": 4,
       "penaltis": 0,
       "amarillas": 6,
       "rojas": 0,
       "ciclo": 1,
-      "nota": "5 titular"
+      "nota": "6 titular"
     },
     {
       "jugador": "Brais Almestre Rey",
@@ -1100,47 +1111,47 @@
     },
     {
       "jugador": "Ruben Fernandez Campaña",
-      "pj": 9,
-      "titular": 5,
-      "goles": 4,
+      "pj": 10,
+      "titular": 6,
+      "goles": 5,
       "penaltis": 0,
       "amarillas": 2,
       "rojas": 0,
       "ciclo": 2,
-      "nota": "5 titular"
+      "nota": "6 titular"
     },
     {
       "jugador": "Ivan Loureiro Conde",
-      "pj": 9,
-      "titular": 5,
+      "pj": 10,
+      "titular": 6,
       "goles": 1,
       "penaltis": 1,
       "amarillas": 1,
       "rojas": 0,
       "ciclo": 1,
-      "nota": "5 titular"
+      "nota": "6 titular"
     },
     {
       "jugador": "Agustin Pesado Gil",
-      "pj": 8,
-      "titular": 6,
+      "pj": 9,
+      "titular": 7,
       "goles": 0,
       "penaltis": 0,
       "amarillas": 0,
       "rojas": 0,
       "ciclo": 0,
-      "nota": "6 titular"
+      "nota": "7 titular"
     },
     {
       "jugador": "Pablo Cudillero Conde",
-      "pj": 8,
-      "titular": 6,
+      "pj": 9,
+      "titular": 7,
       "goles": 2,
       "penaltis": 1,
       "amarillas": 1,
       "rojas": 0,
       "ciclo": 1,
-      "nota": "6 titular · 2 suplente"
+      "nota": "7 titular · 2 suplente"
     },
     {
       "jugador": "Jose Alberto Bouzas Rodriguez",
@@ -1155,18 +1166,18 @@
     },
     {
       "jugador": "Christian Villamarin Ferreiros",
-      "pj": 7,
-      "titular": 3,
+      "pj": 8,
+      "titular": 4,
       "goles": 0,
       "penaltis": 0,
       "amarillas": 0,
       "rojas": 0,
       "ciclo": 0,
-      "nota": "3 titular"
+      "nota": "4 titular"
     },
     {
       "jugador": "Juan Manuel Abalo Garcia",
-      "pj": 7,
+      "pj": 8,
       "titular": 0,
       "goles": 0,
       "penaltis": 0,
@@ -1188,7 +1199,7 @@
     },
     {
       "jugador": "Alejandro Vazquez Lobato",
-      "pj": 6,
+      "pj": 7,
       "titular": 3,
       "goles": 0,
       "penaltis": 0,
@@ -1199,7 +1210,7 @@
     },
     {
       "jugador": "Ivan Carreira Gonzalez",
-      "pj": 6,
+      "pj": 7,
       "titular": 0,
       "goles": 0,
       "penaltis": 0,
@@ -1210,7 +1221,7 @@
     },
     {
       "jugador": "Javier Cesar Casal",
-      "pj": 5,
+      "pj": 6,
       "titular": 3,
       "goles": 0,
       "penaltis": 0,
@@ -1232,7 +1243,7 @@
     },
     {
       "jugador": "Raul Diz Noya",
-      "pj": 4,
+      "pj": 5,
       "titular": 0,
       "goles": 0,
       "penaltis": 0,
@@ -1265,28 +1276,28 @@
     }
   ],
   "comparador": {
-    "rival": "Vilanova F.C.",
+    "rival": "Armenteira Veteranos",
     "abalo": {
       "pos": 3,
       "pts": 28,
-      "pj": 12,
+      "pj": 13,
       "g": 9,
       "e": 1,
-      "p": 2,
-      "gf": 36,
-      "gc": 20,
-      "racha": "E G G G G"
+      "p": 3,
+      "gf": 37,
+      "gc": 24,
+      "racha": "G G G G P"
     },
-    "vilanova": {
-      "pos": 2,
-      "pts": 28,
+    "rivalDatos": {
+      "pos": 12,
+      "pts": 12,
       "pj": 12,
-      "g": 9,
-      "e": 1,
-      "p": 2,
-      "gf": 57,
-      "gc": 19,
-      "racha": "G E G G G"
+      "g": 3,
+      "e": 3,
+      "p": 6,
+      "gf": "—",
+      "gc": "—",
+      "racha": "—"
     }
   }
 }

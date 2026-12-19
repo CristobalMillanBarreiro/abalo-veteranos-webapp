@@ -155,7 +155,7 @@
   fetch(url).then(function (r) { return r.json(); }).then(function (j) {
     var d = j.daily;
     if (!d || !d.time || !d.time.length) throw new Error("sin datos");
-    el("tiempo").innerHTML = "<strong>🌦 Tiempo previsto en Catoira el día del partido:</strong> " +
+    el("tiempo").innerHTML = "<strong>🌦 Tiempo previsto en " + esc(p.localidadTiempo || "Catoira") + " el día del partido:</strong> " +
       esc(codes[d.weather_code[0]] || "variable") + ", " +
       Math.round(d.temperature_2m_min[0]) + "–" + Math.round(d.temperature_2m_max[0]) + " °C, " +
       "probabilidad de lluvia " + d.precipitation_probability_max[0] + " % (" +
@@ -198,7 +198,7 @@
   }).catch(function () {
     var th = el("tiempo-hora"); if (th) th.textContent = "🌦️ —";
     el("tiempo").innerHTML = "<strong>🌦 Tiempo:</strong> predicción no disponible ahora mismo para el " +
-      esc(p.fechaTexto) + " en Catoira. Vuelve a abrir la página más cerca del partido.";
+      esc(p.fechaTexto) + " en " + esc(p.localidadTiempo || "Catoira") + ". Vuelve a abrir la página más cerca del partido.";
   });
 
   // Clasificación
@@ -312,7 +312,7 @@
   el("nota-asistencia").textContent = D.notaAsistencia || "";
 
   // Récord y rachas: se calculan desde los resultados registrados en
-  // data.json (J1-J12), sin mostrar ya el listado de resultados.
+  // data.json, sin mostrar ya el listado de resultados.
   function parseResultado(r) {
     var m = String(r.partido || "").match(/(\d+)\s*-\s*(\d+)/);
     if (!m) return null;
@@ -442,7 +442,7 @@
       '</span><small>'+esc(fechaCorta(m))+(m.hora?' · '+esc(m.hora):'')+(m.campo?' · '+esc(m.campo):'')+'</small></div>';
   }).join("");
   if (D.comparador) {
-    var c=D.comparador, A=c.abalo, V=c.vilanova;
+    var c=D.comparador, A=c.abalo, V=c.rivalDatos || c.vilanova;
     function filaCmp(et,a,v){return '<tr><td>'+et+'</td><td class="num"><strong>'+a+'</strong></td><td class="num">'+v+'</td></tr>';}
     el("comparador").innerHTML = table([{t:""},{t:"Abalo",num:1},{t:c.rival,num:1}],[
       filaCmp("Posición",A.pos+"º",V.pos+"º"),filaCmp("Puntos",A.pts,V.pts),

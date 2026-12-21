@@ -231,11 +231,16 @@
   }
   var clasCompleta = (D.clasificacionCompleta && D.clasificacionCompleta.length)
     ? D.clasificacionCompleta : D.clasificacion;
-  function filaClasificacion(r, extra) {
+  function filaClasificacion(r) {
     var gep = (r.g != null && r.e != null && r.p != null) ? r.g + "-" + r.e + "-" + r.p : "—";
     var pctVict = (r.g != null && r.pj) ? Math.round((r.g / r.pj) * 100) + " %" : "—";
-    return '<tr class="' + (r.propio ? "propio " : "") + (extra ? "fila-extra" : "") + '"' +
-      (extra ? ' hidden' : '') + '><td>' + r.pos + "</td><td>" + equipoConEscudo(r) +
+    var zona = r.pos <= 2 ? "ascenso" : (r.pos >= 15 ? "descenso" : "");
+    var pos = zona
+      ? '<span class="pos-badge pos-' + zona + '" title="Puesto de ' + zona +
+        '" aria-label="' + r.pos + ', puesto de ' + zona + '">' + r.pos + "</span>"
+      : String(r.pos);
+    return '<tr class="' + (r.propio ? "propio" : "") + '"><td class="pos-cell">' + pos +
+      "</td><td>" + equipoConEscudo(r) +
       '</td><td class="num"><strong>' + r.pts + '</strong></td><td class="num">' +
       (r.pj == null ? "—" : r.pj) + '</td><td class="num">' + gep +
       '</td><td class="num">' + pctVict + "</td></tr>";
@@ -243,10 +248,7 @@
   el("tabla-clasificacion").innerHTML = table(
     [{ t: "#" }, { t: "Equipo" }, { t: "Pts", num: 1 }, { t: "PJ", num: 1 },
      { t: "G-E-P", num: 1 }, { t: "% vict.", num: 1 }],
-    clasCompleta.map(function (r, i) { return filaClasificacion(r, i >= 5); })) +
-    (clasCompleta.length > 5
-      ? '<button type="button" class="toggle-btn" id="toggle-clasificacion" aria-expanded="false" aria-controls="tabla-clasificacion">Ver clasificación completa</button>'
-      : "") +
+    clasCompleta.map(filaClasificacion)) +
     (D.notaClasificacion ? '<p class="note">' + esc(D.notaClasificacion) + "</p>" : "") +
     (D.clasificacionCompletaNota ? '<p class="note">' + esc(D.clasificacionCompletaNota) + "</p>" : "");
 
@@ -254,13 +256,10 @@
   el("tabla-goleadores").innerHTML = table(
     [{ t: "#" }, { t: "Jugador" }, { t: "PJ", num: 1 }, { t: "Pen.", num: 1 }, { t: "Goles", num: 1 }],
     D.goleadores.map(function (g, i) {
-      return '<tr class="' + (i === 0 ? "lider-goleador " : "") + (i >= 5 ? "fila-extra" : "") + '"' + (i >= 5 ? " hidden" : "") + '><td>' + (i + 1) + "</td><td>" + (i === 0 ? '<span class="icono" title="Máximo goleador" aria-label="Máximo goleador">🏆</span> ' : "") + esc(g.jugador) + '</td><td class="num">' +
+      return '<tr class="' + (i === 0 ? "lider-goleador" : "") + '"><td>' + (i + 1) + "</td><td>" + (i === 0 ? '<span class="icono" title="Máximo goleador" aria-label="Máximo goleador">🏆</span> ' : "") + esc(g.jugador) + '</td><td class="num">' +
         (g.pj == null ? "—" : g.pj) + '</td><td class="num">' + (g.penaltis || 0) +
         '</td><td class="num"><strong>' + g.goles + "</strong></td></tr>";
-    })) +
-    (D.goleadores.length > 5
-      ? '<button type="button" class="toggle-btn" id="toggle-goleadores" aria-expanded="false" aria-controls="tabla-goleadores">Ver todos los goleadores</button>'
-      : "");
+    }));
   el("nota-goleadores").textContent = D.notaGoleadores || "";
 
   // Tarjetas + ciclo
@@ -553,7 +552,7 @@
     });
   });
 
-  // Desplegables: clasificación completa y todos los goleadores
+  // Desplegables de las demás secciones (clasificación y goleadores van completos)
   function prepararToggle(idBtn, idContenedor, textoAbrir, textoCerrar) {
     var btn = el(idBtn);
     if (!btn) return;
@@ -565,10 +564,6 @@
       btn.textContent = abierto ? textoAbrir : textoCerrar;
     });
   }
-  prepararToggle("toggle-clasificacion", "tabla-clasificacion",
-    "Ver clasificación completa", "Ver solo los 5 primeros");
-  prepararToggle("toggle-goleadores", "tabla-goleadores",
-    "Ver todos los goleadores", "Ver solo los 5 primeros");
   prepararToggle("toggle-tarjetas", "tabla-tarjetas",
     "Ver todas las tarjetas", "Ver solo los 5 primeros");
   prepararToggle("toggle-sanciones", "lista-sanciones",

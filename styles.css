@@ -102,7 +102,11 @@ tr.lider-goleador{background:#fff8e1}
 /* Clasificación móvil: números en una línea, columnas fijas compactas */
 #tabla-clasificacion table{table-layout:fixed;width:100%}
 #tabla-clasificacion th,#tabla-clasificacion td{padding:8px 4px;vertical-align:middle}
-#tabla-clasificacion th:nth-child(1),#tabla-clasificacion td:nth-child(1){width:26px}
+#tabla-clasificacion th:nth-child(1),#tabla-clasificacion td:nth-child(1){width:34px}
+#tabla-clasificacion .pos-cell{text-align:center;white-space:nowrap}
+.pos-badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 5px;border-radius:7px;color:#fff;font-weight:750;line-height:1}
+.pos-ascenso{background:#37c94f}
+.pos-descenso{background:#f40009}
 #tabla-clasificacion th:nth-child(3),#tabla-clasificacion td:nth-child(3){width:36px}
 #tabla-clasificacion th:nth-child(4),#tabla-clasificacion td:nth-child(4){width:32px}
 #tabla-clasificacion th:nth-child(5),#tabla-clasificacion td:nth-child(5){width:60px}

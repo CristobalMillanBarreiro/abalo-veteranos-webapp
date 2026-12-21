@@ -1,4 +1,4 @@
-const CACHE = "abalo-veteranos-v24";
+const CACHE = "abalo-veteranos-v25";
 const ASSETS = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest", "icons/escudo.png", "icons/icon-192.png", "icons/icon-512.png", "icons/equipos/o-revel.png", "icons/equipos/vilanova-fc.png", "icons/equipos/abalo-veteranos.png", "icons/equipos/chispa-segurpinche.png", "icons/equipos/newport-cats-fc.png", "icons/equipos/meano-fc-bar-lage.png", "icons/equipos/union-dena.png", "icons/equipos/mosteiro.png", "icons/equipos/san-antonino.png", "icons/equipos/puentearnelas.png", "icons/equipos/mar-del-norte.png", "icons/equipos/armenteira.png", "icons/equipos/portas.png", "icons/equipos/zacande.png", "icons/equipos/morana.png", "icons/equipos/dorron.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

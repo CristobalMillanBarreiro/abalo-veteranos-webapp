@@ -1,6 +1,6 @@
 // Generado desde data.json por scripts/update_basegol.py. Edita data.json.
 window.ABALO_DATA = {
-  "actualizado": "2026-12-19",
+  "actualizado": "2026-12-21",
   "temporada": "2026-2027",
   "competicion": "Veteranos - Segunda Galicia · Grupo 1 Pontevedra",
   "equipo": {
@@ -233,14 +233,14 @@ window.ABALO_DATA = {
     {
       "pos": 11,
       "equipo": "San Antoniño C.F.V.",
-      "pts": 13,
+      "pts": 15,
       "pj": 13,
-      "g": 3,
-      "e": 4,
+      "g": 4,
+      "e": 3,
       "p": 6,
-      "gf": 25,
-      "gc": 30,
-      "dg": "-5",
+      "gf": null,
+      "gc": null,
+      "dg": null,
       "escudo": "icons/equipos/san-antonino.png"
     },
     {
@@ -298,14 +298,14 @@ window.ABALO_DATA = {
     {
       "pos": 16,
       "equipo": "Dorrón C.F. Veteranos",
-      "pts": 7,
+      "pts": 3,
       "pj": 12,
       "g": 2,
-      "e": 1,
-      "p": 9,
-      "gf": 28,
-      "gc": 58,
-      "dg": "-30",
+      "e": 0,
+      "p": 10,
+      "gf": null,
+      "gc": null,
+      "dg": null,
       "escudo": "icons/equipos/dorron.png"
     }
   ],
@@ -719,7 +719,7 @@ window.ABALO_DATA = {
     }
   ],
   "fuente": "https://www.basegol.com/galicia/equipo/abalo-veteranos/veteranos-segunda-galicia",
-  "notaClasificacion": "Clasificación provisional de la J13 según BaseGol: quedan 2 partidos suspendidos por disputar.",
+  "notaClasificacion": "Clasificación provisional de la J13 según la intranet oficial RFGF (captura de Cristóbal, 2026-12-21): 1.º y 2.º en verde, puestos de ascenso; 15.º y 16.º en rojo, puestos de descenso. Quedan partidos suspendidos por disputar.",
   "calendario": [
     {
       "jornada": 1,

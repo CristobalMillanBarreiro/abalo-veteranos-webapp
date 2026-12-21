@@ -174,8 +174,9 @@ tr.lider-goleador{background:#fff8e1}
 /* Último partido, forma reciente y aviso de apercibidos (pestaña Partido) */
 .ultimo-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .ultimo-card p{margin:6px 0}
-.ultimo-score{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:1.15rem;font-weight:700;line-height:1.3}
-.ultimo-score strong{font-size:1.5rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ultimo-score{font-size:1.15rem;font-weight:700;line-height:1.3}
+.ultimo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0}
+.ultimo-goals{margin-left:auto;min-width:2ch;text-align:right;font-size:1.5rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ultimo-team{display:inline-flex;align-items:center;gap:7px;min-width:0}
 .ultimo-crest{width:34px;height:34px;flex:0 0 34px;border-radius:8px}
 .forma-chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -197,7 +198,7 @@ tr.lider-goleador{background:#fff8e1}
 }
 @media (max-width:430px){
   .ultimo-score{font-size:1.02rem}
-  .ultimo-score strong{font-size:1.3rem}
+  .ultimo-goals{font-size:1.3rem}
   .ultimo-crest{width:28px;height:28px;flex-basis:28px}
   .forma-chip{width:48px;height:48px}
 }

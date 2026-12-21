@@ -90,9 +90,11 @@
   var ultimo = jugados[jugados.length - 1];
   if (ultimo) {
     el("ultimo-partido").innerHTML =
-      '<div class="ultimo-card"><p class="ultimo-score">' + equipoMini(ultimo.local) +
-      '<strong>' + ultimo.golesLocal + "-" + ultimo.golesVisitante + "</strong>" +
-      equipoMini(ultimo.visitante) + "</p>" +
+      '<div class="ultimo-card"><div class="ultimo-score">' +
+      '<p class="ultimo-row">' + equipoMini(ultimo.local) +
+      '<strong class="ultimo-goals">' + ultimo.golesLocal + "</strong></p>" +
+      '<p class="ultimo-row">' + equipoMini(ultimo.visitante) +
+      '<strong class="ultimo-goals">' + ultimo.golesVisitante + "</strong></p></div>" +
       '<p class="note">J' + ultimo.jornada + (ultimo.fecha ? " · " + esc(ultimo.fecha) : "") +
       (ultimo.campo ? " · " + esc(ultimo.campo) : "") + "</p>" +
       (ultimo.goleadores ? "<p>⚽ " + esc(ultimo.goleadores) + "</p>" : "") +

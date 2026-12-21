@@ -18,9 +18,23 @@
   }
   function table(headers, rows) {
     var h = "<table><thead><tr>" + headers.map(function (x) {
-      return '<th class="' + (x.num ? "num" : x.center ? "center" : "") + '">' + esc(x.t) + "</th>";
+      return '<th class="' + (x.num ? "num" : x.center ? "center" : "") + '">' +
+        (x.html ? x.html : esc(x.t)) + "</th>";
     }).join("") + "</tr></thead><tbody>" + rows.join("") + "</tbody></table>";
     return h;
+  }
+  // Escudo delante del nombre (próximo partido y comparador), reutilizando
+  // icons/equipos de la clasificación; si falta o falla, iniciales.
+  function equipoConEscudoNombre(nombre, clase, textoVisible) {
+    var escudo = escudoEquipo(nombre);
+    var img = escudo
+      ? '<img class="team-crest ' + clase + '-crest" src="' + esc(escudo) +
+        '" alt="Escudo de ' + esc(nombre) + '" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;team-crest team-crest-fallback ' +
+        clase + '-crest&quot; aria-hidden=&quot;true&quot;>' + esc(iniciales(nombre)) + '</span>\'">'
+      : '<span class="team-crest team-crest-fallback ' + clase +
+        '-crest" aria-hidden="true">' + esc(iniciales(nombre)) + "</span>";
+    return '<span class="' + clase + '-team">' + img +
+      '<span class="' + clase + '-name">' + esc(textoVisible || nombre) + "</span></span>";
   }
 
   el("competicion").textContent = D.competicion + " · " + D.temporada;
@@ -30,7 +44,8 @@
   // Próximo partido
   var p = D.proximoPartido;
   el("proximo").innerHTML =
-    '<p class="match-teams">' + esc(p.local) + " vs " + esc(p.visitante) + "</p>" +
+    '<p class="match-teams">' + equipoConEscudoNombre(p.local, "match") +
+    '<span class="match-vs">vs</span>' + equipoConEscudoNombre(p.visitante, "match") + "</p>" +
     '<div class="match-meta">' +
     "<div><span>📅 Fecha</span>" + esc(p.fechaTexto) + "</div>" +
     "<div><span>🕖 Hora</span>" + esc(p.hora ? p.hora : p.horaTexto) + "</div>" +
@@ -444,7 +459,9 @@
   if (D.comparador) {
     var c=D.comparador, A=c.abalo, V=c.rivalDatos || c.vilanova;
     function filaCmp(et,a,v){return '<tr><td>'+et+'</td><td class="num"><strong>'+a+'</strong></td><td class="num">'+v+'</td></tr>';}
-    el("comparador").innerHTML = table([{t:""},{t:"Abalo",num:1},{t:c.rival,num:1}],[
+    el("comparador").innerHTML = table([{t:""},
+      {t:"Abalo",num:1,html:equipoConEscudoNombre("Abalo Veteranos","cmp","Abalo")},
+      {t:c.rival,num:1,html:equipoConEscudoNombre(c.rival,"cmp")}],[
       filaCmp("Posición",A.pos+"º",V.pos+"º"),filaCmp("Puntos",A.pts,V.pts),
       filaCmp("% victorias",Math.round(A.g/A.pj*100)+" %",Math.round(V.g/V.pj*100)+" %"),
       filaCmp("G-E-P",A.g+"-"+A.e+"-"+A.p,V.g+"-"+V.e+"-"+V.p),

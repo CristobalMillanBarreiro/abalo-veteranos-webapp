@@ -1340,7 +1340,14 @@ window.ABALO_DATA = {
       "p": 3,
       "gf": 37,
       "gc": 24,
-      "racha": "G G G G P"
+      "racha": "G G G G P",
+      "ultimos5": [
+        "G",
+        "G",
+        "G",
+        "G",
+        "P"
+      ]
     },
     "rivalDatos": {
       "pos": 12,
@@ -1351,7 +1358,15 @@ window.ABALO_DATA = {
       "p": 6,
       "gf": 32,
       "gc": 38,
-      "racha": "—"
-    }
+      "racha": "E P P G E",
+      "ultimos5": [
+        "E",
+        "P",
+        "P",
+        "G",
+        "E"
+      ]
+    },
+    "formaFuente": "App RFGF (captura de Cristóbal, 2026-12-21)"
   }
 };

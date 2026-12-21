@@ -459,6 +459,27 @@
   if (D.comparador) {
     var c=D.comparador, A=c.abalo, V=c.rivalDatos || c.vilanova;
     function filaCmp(et,a,v){return '<tr><td>'+et+'</td><td class="num"><strong>'+a+'</strong></td><td class="num">'+v+'</td></tr>';}
+    // Últimos 5 como chips de colores (verde G, amarillo E, rojo/rosa P),
+    // centrados en su celda, como en el comparador de la app RFGF. La forma
+    // del rival se registra a mano en data.json (comparador.*.ultimos5 /
+    // racha); si no consta, se muestra "—" sin inventar resultados.
+    function chipsUltimos5(datos,equipo){
+      var letras=(datos&&Array.isArray(datos.ultimos5)&&datos.ultimos5.length)
+        ? datos.ultimos5
+        : String((datos&&datos.racha)||"").toUpperCase().match(/[GEP]/g)||[];
+      letras=letras.filter(function(x){return x==="G"||x==="E"||x==="P";}).slice(-5);
+      if(!letras.length) return "—";
+      var nombres={G:"ganado",E:"empatado",P:"perdido"};
+      return '<span class="cmp-forma" role="img" aria-label="Últimos 5 de '+esc(equipo)+': '+
+        letras.map(function(x){return nombres[x];}).join(", ")+'">'+
+        letras.map(function(x){
+          return '<span class="cmp-chip cmp-chip-'+x.toLowerCase()+'" aria-hidden="true">'+x+'</span>';
+        }).join("")+"</span>";
+    }
+    function filaCmpForma(){
+      return '<tr><td>Últimos 5</td><td class="cmp-forma-cell">'+chipsUltimos5(A,"Abalo Veteranos")+
+        '</td><td class="cmp-forma-cell">'+chipsUltimos5(V,c.rival)+"</td></tr>";
+    }
     el("comparador").innerHTML = table([{t:""},
       {t:"Abalo",num:1,html:equipoConEscudoNombre("Abalo Veteranos","cmp","Abalo")},
       {t:c.rival,num:1,html:equipoConEscudoNombre(c.rival,"cmp")}],[
@@ -466,7 +487,7 @@
       filaCmp("% victorias",Math.round(A.g/A.pj*100)+" %",Math.round(V.g/V.pj*100)+" %"),
       filaCmp("G-E-P",A.g+"-"+A.e+"-"+A.p,V.g+"-"+V.e+"-"+V.p),
       filaCmp("Goles favor/contra",A.gf+"/"+A.gc,V.gf+"/"+V.gc),
-      filaCmp("Últimos 5",A.racha,V.racha)]);
+      filaCmpForma()]);
   }
   // Calendario: visibles las 5 jornadas de la más nueva a la más antigua
   // alrededor del próximo partido (p. ej. J15-J11); desplegable con la

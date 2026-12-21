@@ -1,13 +1,10 @@
 name: Actualizar datos desde BaseGol
 
-# Gratis en GitHub Actions. Horas en UTC (Madrid = UTC+1 en invierno).
-# Lun-mié mañana: publicación de horarios. Sábado noche y domingo: acta.
+# Pausado el 2026-12-21: la intranet RFGF es la fuente oficial para todo
+# (horarios, resultados, clasificación, goleadores y forma) y BaseGol solo
+# sirve de contraste. Sin schedule, esta automática no puede sobrescribir
+# datos oficiales; queda solo el lanzamiento manual si hace falta contrastar.
 on:
-  schedule:
-    - cron: "5 8,10,12 * * 1,3"   # lun y mié ~09:05/11:05/13:05 Madrid
-    - cron: "5 8,9,10,11,12 * * 2" # martes cada hora ~09:05-13:05 Madrid
-    - cron: "35 20 * * 6"          # sábado ~21:35 Madrid
-    - cron: "5 9 * * 0"            # domingo ~10:05 Madrid
   workflow_dispatch:
 
 permissions:

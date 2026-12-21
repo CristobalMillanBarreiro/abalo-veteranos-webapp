@@ -626,7 +626,27 @@
     if (document.documentElement) document.documentElement.scrollTop = 0;
     if (document.body) document.body.scrollTop = 0;
   }
-  function activarTab(id, enfocar) {
+  // Safari/iOS puede restaurar el scroll o saltar al ancla #partido ya
+  // pintada la página, y el contenido asíncrono (tiempo, escudos) puede
+  // desplazarla con el anclaje de scroll. Repetimos arriba unos instantes
+  // tras abrir, salvo que Cristóbal toque o desplace antes.
+  var usuarioDesplazo = false;
+  ["touchstart", "wheel", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { usuarioDesplazo = true; }, { passive: true, once: true });
+  });
+  function fijarArribaAlAbrir() {
+    irArriba();
+    [0, 50, 150, 300, 600].forEach(function (ms) {
+      setTimeout(function () { if (!usuarioDesplazo) irArriba(); }, ms);
+    });
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        if (!usuarioDesplazo) irArriba();
+        window.requestAnimationFrame(function () { if (!usuarioDesplazo) irArriba(); });
+      });
+    }
+  }
+  function activarTab(id, enfocar, actualizarHash) {
     var existe = tabs.some(function (t) { return t.getAttribute("data-tab") === id; });
     if (!existe) id = "partido";
     tabs.forEach(function (t) {
@@ -645,16 +665,26 @@
         if (enfocar) t.focus({ preventScroll: true });
       }
     });
-    if (location.hash !== "#" + id) {
+    // Al abrir no escribimos #partido: el navegador podría saltar al
+    // ancla con ese id y dejar el apartado desplazado hacia abajo.
+    // Solo se actualiza el hash cuando Cristóbal cambia de pestaña.
+    if (actualizarHash === false) {
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    } else if (location.hash !== "#" + id) {
       history.replaceState(null, "", "#" + id);
     }
     irArriba();
-    if (window.requestAnimationFrame) window.requestAnimationFrame(irArriba);
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        irArriba();
+        window.requestAnimationFrame(irArriba);
+      });
+    }
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function (e) {
       e.preventDefault();
-      activarTab(t.getAttribute("data-tab"), false);
+      activarTab(t.getAttribute("data-tab"), false, true);
     });
     t.addEventListener("keydown", function (e) {
       var j = null;
@@ -662,17 +692,19 @@
       if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
       if (e.key === "Home") j = 0;
       if (e.key === "End") j = tabs.length - 1;
-      if (j !== null) { e.preventDefault(); activarTab(tabs[j].getAttribute("data-tab"), true); }
+      if (j !== null) { e.preventDefault(); activarTab(tabs[j].getAttribute("data-tab"), true, true); }
     });
   });
   window.addEventListener("hashchange", function () {
-    activarTab(location.hash.replace("#", ""), false);
+    activarTab(location.hash.replace("#", ""), false, true);
   });
   // La pestaña inicial puede venir del script temprano de index.html, que
   // limpia el hash antes de pintar para que no haya salto al ancla.
-  activarTab(window.__ABALO_TAB_INICIAL || location.hash.replace("#", "") || "partido", false);
-  window.addEventListener("load", irArriba);
-  window.addEventListener("pageshow", irArriba);
+  activarTab(window.__ABALO_TAB_INICIAL || location.hash.replace("#", "") || "partido", false, false);
+  fijarArribaAlAbrir();
+  document.addEventListener("DOMContentLoaded", fijarArribaAlAbrir);
+  window.addEventListener("load", fijarArribaAlAbrir);
+  window.addEventListener("pageshow", fijarArribaAlAbrir);
 
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
     navigator.serviceWorker.register("sw.js").catch(function () {});

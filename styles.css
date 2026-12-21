@@ -4,6 +4,7 @@
   --ok:#137333; --warn:#b3261e;
 }
 *{box-sizing:border-box}
+html,body{overflow-anchor:none;scroll-behavior:auto}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 .hero{display:flex;gap:16px;align-items:center;padding:20px 16px;background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff}
 .hero h1{margin:0;font-size:1.6rem}

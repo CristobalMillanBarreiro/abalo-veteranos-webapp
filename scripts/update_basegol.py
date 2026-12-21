@@ -118,6 +118,37 @@ def parse(html):
     return out
 
 
+
+def _forma_valida(datos):
+    """True si ultimos5/racha trae resultados G/E/P (no "—" ni vacío)."""
+    if not isinstance(datos, dict):
+        return False
+    letras = datos.get("ultimos5") or re.findall(r"[GEP]", str(datos.get("racha") or "").upper())
+    return any(x in ("G", "E", "P") for x in letras)
+
+
+def preservar_forma_comparador(data, comparador_previo):
+    """La forma (Últimos 5) del comparador se registra a mano (app RFGF /
+    acta); BaseGol no la trae en su página pública. Si la actualización
+    automática dejara la forma del rival (o de Abalo) vacía o en "—",
+    se restaura la registrada, para no borrarla. Solo se sustituye por
+    una forma nueva cuando esta sí trae resultados G/E/P."""
+    if not isinstance(comparador_previo, dict):
+        return
+    comparador = data.setdefault("comparador", {})
+    for clave in ("abalo", "rivalDatos", "vilanova"):
+        previo = comparador_previo.get(clave)
+        if not _forma_valida(previo):
+            continue
+        actual = comparador.setdefault(clave, {})
+        if not _forma_valida(actual):
+            for campo in ("ultimos5", "racha"):
+                if previo.get(campo):
+                    actual[campo] = previo[campo]
+    if comparador_previo.get("formaFuente") and not comparador.get("formaFuente"):
+        comparador["formaFuente"] = comparador_previo["formaFuente"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -134,6 +165,7 @@ def main():
         return 0
 
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    comparador_previo = json.loads(json.dumps(data.get("comparador") or {}))
     # clasificacionCompleta (16 equipos, revisada a mano) se conserva tal
     # cual: el top público de BaseGol no debe borrarla.
     data["equipo"].update(parsed["equipo"])
@@ -229,6 +261,7 @@ def main():
             data["proximoPartido"]["resumen"] = (
                 f"La J{data['proximoPartido']['jornada']} ya se jugó; el "
                 "próximo partido está pendiente de actualizar.")
+    preservar_forma_comparador(data, comparador_previo)
     data["actualizado"] = date.today().isoformat()
 
     (ROOT / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
